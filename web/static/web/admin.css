@@ -1,0 +1,43 @@
+:root {
+  --primary: #f7f4ef;
+  --secondary: #eee9e2;
+  --accent: #a88a68;
+  --header-link-color: #211b17;
+  --breadcrumbs-bg: #f7f4ef;
+  --link-fg: #745d43;
+  --link-hover-color: #3d3025;
+  --button-bg: #090909;
+  --button-hover-bg: #302821;
+  --default-button-bg: #090909;
+  --default-button-hover-bg: #302821;
+  --hairline-color: #ddd5ca;
+}
+
+#header {
+  background: #f7f4ef;
+  color: #111;
+  border-bottom: 1px solid #ded7ce;
+  box-shadow: 0 3px 14px rgba(40, 31, 23, .06);
+}
+#branding h1, #branding h1 a:link, #branding h1 a:visited,
+#user-tools, #user-tools a:link, #user-tools a:visited {
+  color: #111;
+}
+.ipa-admin-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .24em;
+  color: #111 !important;
+  text-decoration: none;
+}
+.ipa-admin-name { color: #111; font-weight: 750; }
+.ipa-admin-city {
+  color: #bd9a75;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 1.06em;
+  font-weight: 500;
+  font-style: italic;
+}
+.ipa-admin-suffix { color: #302821; font-weight: 500; }
+#branding h1 a:hover, #user-tools a:hover { color: #745d43; }
+#nav-sidebar { background: #f7f4ef; }

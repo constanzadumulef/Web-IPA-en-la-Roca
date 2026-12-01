@@ -1,0 +1,109 @@
+{% extends "web/portal/base.html" %}
+{% block title %}Mi espacio · IPA Curicó{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+    <div>
+        <span class="portal-eyebrow">SEGUIMIENTO DEL EQUIPO</span>
+        <h1>Un paso a la vez,<br><em>juntos en el propósito.</em></h1>
+        <p>Aquí puedes revisar lo que los equipos han logrado, lo que está en marcha y lo que queda pendiente.</p>
+    </div>
+    <a class="portal-profile-chip" href="{% url 'web:portal_profile' %}"><span class="profile-mark">{{ request.user.username|first|upper }}</span><span>{{ role_label }}<strong>{{ request.user.get_full_name|default:request.user.username }}</strong></span><span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="progress-overview" aria-labelledby="progress-title">
+    <div class="overview-heading"><div><span class="portal-eyebrow">AVANCE GENERAL</span><h2 id="progress-title">Lo que hemos construido</h2></div><span class="total-pill">{{ summary.total }} {% if summary.total == 1 %}avance{% else %}avances{% endif %}</span></div>
+    <div class="progress-stats">
+        <article class="stat-card stat-card--achieved"><span>Logrado</span><strong>{{ summary.achieved }}</strong></article>
+        <article class="stat-card stat-card--progress"><span>En proceso</span><strong>{{ summary.in_progress }}</strong></article>
+        <article class="stat-card stat-card--pending"><span>No concretado</span><strong>{{ summary.not_completed }}</strong></article>
+    </div>
+    <div class="progress-visual" role="img" aria-label="{{ summary.percent }} por ciento de los avances están logrados">
+        <div class="progress-visual-fill" style="width: {{ summary.percent }}%"></div>
+    </div>
+    <p class="progress-caption"><strong>{{ summary.percent }}%</strong> de los avances registrados ya se concretaron</p>
+</section>
+
+<section class="portal-section" id="equipos">
+    <div class="portal-section-heading"><div><span class="portal-eyebrow">EQUIPO POR EQUIPO</span><h2>Avances de liderazgo</h2></div><p>Revisa cada meta y su estado actual.</p></div>
+    <div class="team-grid">
+        {% for team in teams %}
+            <article class="team-card">
+                <div class="team-card-heading"><div><span class="team-mark" aria-hidden="true">✦</span><h3>{{ team.name }}</h3></div><span class="team-count">{{ team.progress_items.all|length }} {% if team.progress_items.all|length == 1 %}registro{% else %}registros{% endif %}</span></div>
+                {% if team.responsible_names %}<p class="team-description"><strong>Responsables:</strong> {{ team.responsible_names }}</p>{% endif %}
+                {% if team.description %}<p class="team-description">{{ team.description }}</p>{% endif %}
+                <ul class="progress-list">
+                    {% for item in team.progress_items.all %}
+                        <li class="progress-item">
+                            <div class="progress-item-top"><strong>{{ item.title }}</strong><span class="status-badge status-badge--{{ item.status }}">{{ item.get_status_display }}</span></div>
+                            {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+                            {% if item.target_date %}<small>Fecha objetivo: {{ item.target_date|date:"j \d\e F Y" }}</small>{% endif %}
+                            {% if can_update_progress %}
+                                <form class="progress-update-form" method="post" action="{% url 'web:portal_progress_update' item.id %}">
+                                    {% csrf_token %}
+                                    <label>Actualizar estado
+                                        <select name="status" required>
+                                            <option value="achieved" {% if item.status == "achieved" %}selected{% endif %}>Logrado</option>
+                                            <option value="in_progress" {% if item.status == "in_progress" %}selected{% endif %}>En proceso</option>
+                                            <option value="not_completed" {% if item.status == "not_completed" %}selected{% endif %}>No concretado</option>
+                                        </select>
+                                    </label>
+                                    <label>Detalle{% if item.status == "not_completed" %} · obligatorio si no se concreta{% endif %}
+                                        <textarea name="description" rows="2">{{ item.description }}</textarea>
+                                    </label>
+                                    <button class="portal-button" type="submit">Guardar cambio</button>
+                                </form>
+                            {% endif %}
+                        </li>
+                    {% empty %}
+                        <li class="empty-progress">Todavía no hay avances registrados para este equipo.</li>
+                    {% endfor %}
+                </ul>
+            </article>
+        {% empty %}
+            <article class="team-card empty-team"><span class="portal-eyebrow">PRONTO</span><h3>Estamos preparando el seguimiento</h3><p>Los equipos aparecerán aquí cuando se publiquen sus metas y avances.</p></article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="portal-section" id="actividad">
+    <div class="portal-section-heading"><div><span class="portal-eyebrow">SEGUIMIENTO</span><h2>Actividad reciente</h2></div><a class="note-edit" href="{% url 'web:activity_history' %}">Ver historial completo →</a></div>
+    <div class="activity-list">
+        {% for entry in recent_activity %}
+            <article class="activity-entry"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y · H:i" }}</time><span><strong>{{ entry.actor.get_full_name|default:entry.actor.username|default:"IPA" }}</strong> · {{ entry.summary }}</span></article>
+        {% empty %}<p class="agenda-empty">Todavía no hay movimientos registrados.</p>{% endfor %}
+    </div>
+    {% if can_view_reports %}<a class="portal-button" href="{% url 'web:reports' %}">Abrir reportes →</a>{% endif %}
+</section>
+
+<section class="portal-notes" id="notas">
+    <div class="portal-section-heading"><div><span class="portal-eyebrow">TU ESPACIO PRIVADO</span><h2>Mis notas</h2></div><p>Solo tú puedes ver estas notas.</p></div>
+    <div class="notes-layout">
+        <form method="post" action="{% url 'web:portal_note_create' %}" class="note-editor">
+            {% csrf_token %}<h3>Deja una nota</h3>
+            {% if note_form.non_field_errors %}<div class="portal-form-errors">{{ note_form.non_field_errors }}</div>{% endif %}
+            <label for="id_title">Título</label>{{ note_form.title }}
+            {% for error in note_form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            <label for="id_body">Nota</label>{{ note_form.body }}
+            {% for error in note_form.body.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            <button class="portal-button" type="submit">Guardar nota <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="notes-list">
+            {% for note in notes %}
+                <article class="note-card">
+                    <div class="note-card-heading"><div><span class="portal-eyebrow">{{ note.updated_at|date:"j M Y · H:i" }}</span><h3>{{ note.title }}</h3></div><a class="note-edit" href="{% url 'web:portal_note_edit' note.id %}">Editar</a></div>
+                    <p>{{ note.body|linebreaksbr }}</p>
+                    <form method="post" action="{% url 'web:portal_note_delete' note.id %}" onsubmit="return confirm('¿Eliminar esta nota?')">{% csrf_token %}<button class="note-delete" type="submit">Eliminar</button></form>
+                </article>
+            {% empty %}
+                <div class="notes-empty"><span aria-hidden="true">✎</span><p>Aún no tienes notas. Puedes guardar aquí tus ideas o recordatorios personales.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="account-card" id="mi-cuenta">
+    <div><span class="portal-eyebrow">TU CUENTA</span><h2>Mis datos</h2></div>
+    <dl><div><dt>Usuario</dt><dd>{{ request.user.username }}</dd></div><div><dt>Nombre</dt><dd>{{ request.user.get_full_name|default:"Aún no agregado" }}</dd></div><div><dt>Correo</dt><dd>{{ request.user.email|default:"Aún no agregado" }}</dd></div><div><dt>Rol</dt><dd>{{ role_label }}</dd></div></dl>
+    <div class="account-actions"><a class="note-edit" href="{% url 'web:portal_profile' %}">Editar mis datos</a><a class="note-edit" href="{% url 'web:portal_password_change' %}">Cambiar contraseña</a></div>
+</section>
+{% endblock %}

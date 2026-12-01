@@ -1,0 +1,29 @@
+{% extends "web/base.html" %}
+{% block title %}Editorial · Obispo Francisco Anabalón{% endblock %}
+{% block content %}
+<article class="editorial-page">
+    <div class="editorial-inner">
+        <span class="eyebrow">EDITORIAL · MEMORIA Y GRATITUD</span>
+        <h1>Obispo Francisco Anabalón Duarte</h1>
+        <p class="editorial-subtitle">Pastor, maestro y una voz presente en la historia de la Iglesia Pentecostal Apostólica.</p>
+
+        <div class="editorial-personal-note">
+            <span aria-hidden="true">“</span>
+            <p>Quien fuera mi pastor y maestro. Recordamos con cariño su enseñanza y su servicio.</p>
+        </div>
+
+        <div class="editorial-body">
+            <p>Francisco Anabalón Duarte (1937–2012) dedicó su vida al ministerio y al crecimiento de la Iglesia Pentecostal Apostólica. Después de la partida de su padre, asumió la presidencia de la misión en 1982 y fue ungido obispo en 1983.</p>
+            <p>Su labor pastoral también tuvo presencia en la vida pública de Chile. Las publicaciones institucionales de IPA destacan su participación en el diálogo que acompañó la Ley 19.638 sobre la constitución jurídica de las iglesias y organizaciones religiosas, y su trabajo en favor de la libertad de culto.</p>
+            <p>Para quienes recibieron su guía, su legado no se limita a los cargos que ocupó: permanece en la fe compartida, en las enseñanzas y en las personas a quienes acompañó. Con gratitud, honramos al pastor y maestro que marcó sus vidas.</p>
+        </div>
+
+        <section class="editorial-sources" aria-label="Lecturas relacionadas">
+            <h2>Lecturas relacionadas</h2>
+            <a href="https://pentecostalapostolica.cl/editorial/en-memoria-del-obispo-francisco-anabalon-duarte/" target="_blank" rel="noopener noreferrer">En memoria del Obispo Francisco Anabalón Duarte · IPA ↗</a>
+            <a href="https://pentecostalapostolica.cl/nuestra-iglesia/historia/" target="_blank" rel="noopener noreferrer">Historia de la Iglesia Pentecostal Apostólica · IPA ↗</a>
+        </section>
+        <a class="text-link" href="{% url 'web:home' %}">← Volver al inicio</a>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,910 @@
+@charset "UTF-8";
+
+:root {
+  --ink: #211b17;
+  --coffee: #a88a68;
+  --coffee-light: #000000;
+  --muted: #71675f;
+  --black: #090909;
+  --paper: #f8f6f2;
+  --line: rgba(50, 40, 30, .12);
+  --radius: 28px;
+  --shadow: 0 20px 54px rgba(31, 24, 18, .12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+  background: var(--paper) url("images/marmol-suave.jpg") center top / cover fixed;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-wrap {
+  max-width: 1240px; margin: auto; padding: 11px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: .02em; color: #111; }
+.brand img {
+  width: 52px; height: 52px; object-fit: cover; object-position: center;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,.9);
+  box-shadow: 0 3px 15px rgba(40,30,20,.16);
+}
+.brand small { display: block; color: #29231e; font-size: 10px; letter-spacing: .24em; font-weight: 650; }
+.nav-links { display: flex; align-items: center; gap: 25px; color: #171412; font-size: 13px; }
+.nav-links a { transition: opacity .2s, transform .2s; }
+.nav-links a:hover { opacity: .65; transform: translateY(-1px); }
+.nav-cta, .button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 22px; border: 0; border-radius: 999px;
+  background: var(--black); color: #fff; font-size: 13px; font-weight: 750;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover, .button:hover { background: #302821; transform: translateY(-2px); }
+.nav-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.nav-team { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(53, 40, 29, .22); border-radius: 999px; color: #30251e; font-size: 13px; font-weight: 750; transition: background .2s, color .2s; }
+.nav-team:hover { background: #111; color: #fff; }
+.menu-toggle { display: none; }
+
+/* Hero: la foto y el mensaje forman una sola tarjeta */
+.hero { max-width: 1240px; margin: 30px auto 0; padding: 0 24px; }
+.hero-panel {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+  min-height: 535px; overflow: hidden; border-radius: 32px;
+  background: var(--paper) url("images/marmol-suave.jpg") center / cover;
+  box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.75);
+}
+.hero-copy {
+  align-self: center; max-width: none; padding: clamp(34px, 5vw, 68px);
+  background: transparent; color: var(--ink);
+}
+.eyebrow {
+  display: inline-block; color: var(--coffee); font-size: 11px;
+  font-weight: 750; letter-spacing: .23em; line-height: 1.5; text-transform: uppercase;
+}
+.hero h1 {
+  max-width: 590px; margin: 18px 0;
+  color: #332820; font: 500 clamp(40px, 5vw, 66px)/1.08 "Bodoni MT", Didot, Georgia, "Times New Roman", serif;
+  letter-spacing: -.035em;
+}
+.hero p { max-width: 530px; margin: 0 0 26px; color: #51473f; font-size: 16px; }
+.hero-note { margin-top: 21px; color: #705e4c; font: italic 14px "Segoe Script", "Brush Script MT", cursive; }
+.hero-photo { position: relative; min-height: 535px; overflow: hidden; background: #171411; }
+.hero-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 51% center;
+}
+.hero-photo:after {
+  content: ""; position: absolute; inset: 58% 0 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.52)); pointer-events: none;
+}
+.hero-photo-caption {
+  position: absolute; z-index: 1; bottom: 24px; left: 27px; right: 22px;
+  color: #fff; font-size: 13px; font-weight: 650; letter-spacing: .03em;
+}
+
+/* Cita destacada */
+.verse-banner {
+  max-width: 1190px; min-height: 310px; margin: 36px auto 4px; padding: 47px 24px;
+  border-radius: 24px; text-align: center; overflow: hidden;
+  background: #e6e6e6; box-shadow: 0 12px 34px rgba(35,30,26,.07);
+}
+.verse-ref { margin: 0 0 17px; color: #786b5e; font-size: 10px; font-weight: 750; letter-spacing: .28em; }
+.verse-type { position: relative; display: flex; flex-direction: column; align-items: center; line-height: .89; }
+.verse-top, .verse-word {
+  color: #fff; font-family: "Arial Narrow", "Segoe UI", Arial, sans-serif;
+  font-weight: 850; text-transform: uppercase; text-shadow: 0 1px 4px rgba(70,55,42,.17);
+}
+.verse-top { font-size: clamp(26px, 4vw, 42px); letter-spacing: .22em; }
+.verse-word { margin-top: 8px; font-size: clamp(64px, 12vw, 132px); letter-spacing: .13em; }
+.verse-script {
+  position: absolute; top: 58%; left: 50%; transform: translate(-50%,-50%) rotate(-5deg);
+  color: #28221e; white-space: nowrap;
+  font: italic clamp(25px, 4vw, 43px)/1.1 "Segoe Script", "Brush Script MT", cursive;
+}
+.verse-caption { margin: 20px 0 0; color: #6f6257; font-size: 14px; }
+.verse-caption strong { color: #443a32; }
+
+/* Secciones sobre el mármol */
+.section { padding: 82px 24px; }
+.section-inner { max-width: 1120px; margin: auto; }
+.section-heading { max-width: 690px; margin: 0 auto 38px; text-align: center; }
+.section-heading .eyebrow { color: var(--coffee); }
+.section-heading h2, .intro-copy h2 {
+  margin: 10px 0 12px; color: #211b17;
+  font: 600 clamp(32px, 4vw, 48px)/1.14 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.section-heading p, .intro-copy p { margin: 0; color: var(--muted); }
+.intro-grid { display: grid; grid-template-columns: 1fr .95fr; gap: 50px; align-items: center; }
+.intro-copy { padding: 16px 0; }
+.intro-copy > .eyebrow { color: #a88a68; }
+.intro-copy h2 { max-width: 530px; font-family: "Bodoni MT", Didot, Georgia, serif; font-weight: 500; }
+.text-link { display: inline-block; margin-top: 20px; padding-bottom: 3px; color: #34291f; font-size: 13px; font-weight: 750; border-bottom: 1px solid var(--coffee-light); }
+.photo-frame {
+  position: relative; min-height: 390px; overflow: hidden; border-radius: 26px;
+  background: #171411; box-shadow: var(--shadow);
+}
+.photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.photo-frame:after { content: ""; position: absolute; inset: 56% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.64)); }
+.photo-frame-caption {
+  position: absolute; z-index: 1; right: 24px; bottom: 22px; left: 24px;
+  color: #fff; font: 600 18px/1.35 "Segoe UI", Arial, sans-serif;
+}
+
+/* Titular manuscrito para la sección de comunidad */
+#momentos .section-heading h2 {
+  color: #30251d; font: 500 clamp(38px, 5vw, 58px)/1.15 "Segoe Script", "Brush Script MT", cursive;
+  letter-spacing: -.035em;
+}
+#momentos .section-heading p { color: #64584c; }
+.cards { display: grid; width: calc(100% - 20px); grid-template-columns: repeat(3, 1fr); gap: 18px; margin-inline: auto; }
+.card {
+  background: #0b0b0b; color: #fff; border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius); padding: 25px; box-shadow: 0 14px 32px rgba(15,12,10,.16);
+}
+.card h3 { margin: 0 0 7px; color: #fff; font-size: 18px; }
+.card p { margin: 0; color: #dedbd7; font-size: 14px; }
+.moment-card { padding: 0; overflow: hidden; }
+.moment-card img { width: 100%; height: 235px; object-fit: cover; object-position: center; }
+.moment-card:nth-child(2) img { object-position: center 42%; }
+.moment-copy { padding: 22px; }
+.moment-copy h3 { margin: 8px 0; font-size: 19px; }
+.moment-tag { color: #cbb395; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+.round-icon {
+  width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center;
+  border-radius: 50%; background: #24211e; color: #e2c9a8; font-size: 18px;
+}
+.list-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.instagram-card {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  gap: 10px; min-height: 0; padding: 14px; overflow: hidden; text-decoration: none;
+}
+.instagram-card .instagram-thumb {
+  display: block; width: 100%; max-width: 100%; height: auto; flex: 0 0 auto;
+  aspect-ratio: 1168 / 780; border-radius: 12px; background: #fff; object-fit: contain;
+}
+.instagram-strip {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; min-height: 36px; padding: 7px 12px; box-sizing: border-box;
+  border: 1px solid rgba(226,201,168,.2); border-radius: 999px;
+  background: #24211e; color: #e2c9a8; font-size: 13px; font-weight: 700; letter-spacing: .025em;
+}
+.arrow { color: #d6bd9c; font-size: 20px; }
+.lyrics-panel { margin-top: 30px; padding: clamp(20px, 3vw, 30px); border: 1px solid rgba(121,95,73,.17); border-radius: 22px; background: rgba(250,248,245,.8); }
+.lyrics-heading { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; color: #a88665; }
+.lyrics-heading > span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #eee5db; }
+.lyrics-heading h3 { margin: 0; color: #30251e; font-size: 15px; letter-spacing: .12em; }
+.lyrics-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 14px; margin: 0; padding: 0; list-style: none; }
+.lyrics-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border: 1px solid rgba(121,95,73,.14); border-radius: 14px; background: rgba(255,255,255,.7); }
+.lyrics-song-title { overflow: hidden; color: #30251e; font-size: 14px; font-weight: 700; text-overflow: ellipsis; }
+.lyrics-download { flex: 0 0 auto; color: #765b41; font-size: 12px; font-weight: 700; text-decoration-color: #b99d7e; text-underline-offset: 3px; }
+.lyrics-download span { margin-left: 3px; }
+.lyrics-empty { margin: 0; color: #75675b; font-size: 14px; }
+.worship-section { position: relative; overflow: hidden; }
+.worship-section .section-heading h2 { color: #30251e; }
+.worship-feature {
+  position: relative; margin: 0 0 30px; padding: clamp(25px, 4vw, 42px) 0 21px;
+  overflow: hidden; border: 1px solid rgba(219,195,165,.28); border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 115%, rgba(162,125,86,.23), transparent 58%), linear-gradient(120deg,#211a15,#100e0c 56%,#211a15);
+  color: #f4eadc; text-align: center; box-shadow: 0 18px 38px rgba(38,28,20,.2);
+}
+.worship-feature-label { display: block; color: #d2b48f; font-size: 10px; font-weight: 750; letter-spacing: .24em; }
+.worship-marquee { width: 100%; margin: 8px 0 4px; overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.worship-marquee-track { display: flex; width: max-content; align-items: center; gap: clamp(18px,3vw,42px); animation: worship-drift 28s linear infinite; }
+.worship-marquee-track span { color: transparent; font-size: clamp(58px,10vw,124px); font-weight: 900; line-height: .98; letter-spacing: .045em; -webkit-text-stroke: 1.5px #d7bd9d; }
+.worship-marquee-track i { color: #c9a77e; font-size: clamp(20px,3vw,34px); font-style: normal; }
+.worship-feature-caption { display: block; color: #d7c7b4; font: italic 17px/1.4 "Segoe Script","Brush Script MT",cursive; }
+@keyframes worship-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.worship-section .card { border-color: rgba(215,189,157,.22); background: #0b0b0b; }
+.worship-section .lyrics-panel { border-color: rgba(177,147,112,.26); background: rgba(31,25,20,.96); }
+.worship-section .lyrics-heading h3 { color: #f0e3d2; }
+.worship-section .lyrics-item { border-color: rgba(215,189,157,.18); background: #100e0c; }
+.worship-section .lyrics-song-title { color: #f2e8dc; }
+.worship-section .lyrics-empty { color: #c9b9a7; }
+@media (prefers-reduced-motion: reduce) { .worship-marquee-track { animation: none; } }
+.event-card { border-top: 3px solid #b49a7a; }
+.event-card .date { margin-bottom: 9px; color: #cbb395; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.bible-resource-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bible-download-card { text-decoration: none; }
+.bible-card-copy { flex: 1; min-width: 0; }
+.bible-card-copy strong { display: inline-block; margin-top: 15px; color: #d6bd9c; font-size: 13px; }
+.bible-resources-note { margin: 14px 0 0; color: #75675b; font-size: 12px; text-align: center; }
+
+/* IPA Kids */
+.kids-panel {
+  display: grid; grid-template-columns: 1fr .8fr; gap: 42px; align-items: center;
+  padding: clamp(28px, 4.5vw, 54px); border: 1px solid #262321; border-radius: 30px;
+  background: #090909; color: #fff; box-shadow: var(--shadow);
+}
+.kids-panel h2 {
+  max-width: 560px; margin: 9px 0 16px; color: #fff;
+  font: 700 clamp(32px, 4vw, 46px)/1.13 "Segoe UI", Arial, sans-serif; letter-spacing: -.04em;
+}
+.kids-panel p { max-width: 570px; margin: 0; color: #e5e1dc; }
+.kids-panel .eyebrow { color: #d4b895; }
+.kids-panel .button { margin: 23px 0 0; font-weight: 800; }
+.kids-art {
+  min-height: 360px; display: grid; place-items: center; overflow: hidden;
+  padding: 15px; border: 1px solid rgba(255,255,255,.15); border-radius: 24px;
+  background: #151412;
+}
+.kids-art img {
+  width: auto; max-width: 100%; height: min(430px, 42vw);
+  object-fit: contain; border-radius: 13px; box-shadow: 0 12px 34px rgba(0,0,0,.3);
+}
+
+/* Ofrendas, oración, pie de página */
+.give-panel {
+  display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+  padding: 36px; border-radius: 26px; background: #0b0b0b; color: #fff;
+  box-shadow: var(--shadow);
+}
+.give-panel h2 { margin: 0 0 8px; color: #fff; font: 650 34px/1.15 "Segoe UI",Arial,sans-serif; }
+.give-panel p { margin: 0; color: #dedbd7; }
+.give-panel .eyebrow { color: #d4b895; }
+.prayer-panel {
+  max-width: 760px; margin: auto; padding: 38px; text-align: center;
+  border: 1px solid rgba(92,72,50,.14); border-radius: 26px;
+  background: rgba(250,248,245,.78); backdrop-filter: blur(8px);
+}
+.prayer-panel h2 { margin: 8px 0 12px; color: #211b17; font: 650 38px/1.1 "Segoe UI",Arial,sans-serif; }
+.prayer-panel p { max-width: 530px; margin: 0 auto 20px; color: var(--muted); }
+.portal-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  margin-top: 38px; padding: 24px 28px; border: 1px solid var(--line);
+  border-radius: 20px; background: rgba(250,248,245,.72);
+}
+.portal-band h3 { margin: 0; color: #211b17; }
+.portal-band p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.site-footer { padding: 42px 24px; background: #090909; color: #fff; }
+.footer-inner { max-width: 1120px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.footer-brand { color: #fff; font: 500 22px "Bodoni MT", Didot, Georgia, serif; }
+.footer-inner p { margin: 3px 0 0; color: #d8d3cd; font-size: 12px; }
+.footer-links { display: flex; gap: 18px; color: #e8e2db; font-size: 12px; }
+
+/* IPA Kids standalone page */
+.kids-back-link { display: inline-block; margin: 0 0 20px; color: #665344; font-size: 13px; font-weight: 700; }
+.kids-page-panel { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(28px, 5vw, 64px); overflow: hidden; border: 1px solid rgba(121,95,73,.16); border-radius: 30px; background: rgba(250,248,245,.82); box-shadow: var(--shadow); }
+.kids-page-copy h1 { max-width: 560px; margin: 10px 0 18px; color: #292019; font: 500 clamp(38px, 5vw, 62px)/1.08 "Bodoni MT", Didot, Georgia, serif; }
+.kids-page-copy > p { max-width: 590px; color: #51473f; font-size: 17px; line-height: 1.75; }
+.kids-page-copy .kids-page-welcome { color: #8b7055; font: italic 19px/1.55 "Segoe Script", "Brush Script MT", cursive; }
+.kids-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 27px; }
+.kids-prayer-link { color: #594739; font-size: 13px; font-weight: 750; text-decoration: underline; text-decoration-color: #b69774; text-underline-offset: 5px; }
+.kids-page-image { position: relative; min-height: 420px; margin: 0; overflow: hidden; border-radius: 24px; background: #171411; }
+.kids-page-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kids-page-image:after { position: absolute; inset: 55% 0 0; content: ""; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.kids-page-image figcaption { position: absolute; z-index: 1; right: 24px; bottom: 20px; left: 24px; color: white; font-size: 13px; font-weight: 700; }
+.kids-page-note { display: flex; align-items: flex-start; gap: 14px; max-width: 780px; margin: 24px auto 0; padding: 18px 22px; border: 1px solid rgba(121,95,73,.14); border-radius: 18px; background: rgba(255,255,255,.62); color: #5e5146; }
+.kids-page-note > span { color: #a88665; font-size: 22px; }
+.kids-page-note p { margin: 0; font-size: 14px; }
+
+/* Private prayer request form */
+.prayer-form-panel { max-width: 760px; margin: 0 auto; padding: clamp(28px, 5vw, 54px); border: 1px solid rgba(121,95,73,.17); border-radius: 28px; background: rgba(250,248,245,.9); box-shadow: var(--shadow); }
+.prayer-form-panel h1 { margin: 8px 0 10px; color: #241e19; font: 600 clamp(34px, 5vw, 48px)/1.12 "Segoe UI", Arial, sans-serif; }
+.prayer-intro { max-width: 580px; margin: 0 0 28px; color: var(--muted); }
+.prayer-form { display: grid; gap: 18px; }
+.prayer-field { display: grid; gap: 7px; }
+.prayer-field label { color: #30251e; font-size: 13px; font-weight: 750; }
+.prayer-field input, .prayer-field textarea { width: 100%; padding: 13px 14px; border: 1px solid rgba(74,58,43,.25); border-radius: 12px; background: rgba(255,255,255,.82); color: var(--ink); font: inherit; font-size: 15px; }
+.prayer-field input:focus, .prayer-field textarea:focus { outline: 2px solid #b69774; outline-offset: 2px; }
+.prayer-field textarea { min-height: 150px; resize: vertical; }
+.prayer-field small, .prayer-privacy { color: #786b60; font-size: 12px; line-height: 1.5; }
+.field-error, .form-errors { color: #9b3028 !important; }
+.prayer-privacy { margin: 0; }
+.prayer-form .button { justify-self: start; cursor: pointer; font: inherit; font-weight: 750; }
+.prayer-success { margin: 10px 0 24px; padding: 24px; border-radius: 18px; background: rgba(234,239,230,.8); color: #344337; }
+.prayer-success > span { font-size: 28px; }
+.prayer-success h2 { margin: 6px 0; font: 500 28px/1.2 "Bodoni MT", Didot, Georgia, serif; }
+.prayer-success p { margin: 0; }
+
+/* Página de historia */
+.story-hero {
+  padding: 86px 24px; border-radius: 0 0 30px 30px;
+  background: #0b0b0b; color: #fff; text-align: center;
+}
+.story-hero h1 { margin: 10px 0; color: #fff; font: 600 clamp(42px,6vw,64px)/1.1 "Segoe UI",Arial,sans-serif; }
+.story-hero p { color: #dedbd7; }
+.story-copy { max-width: 760px; margin: 0 auto; text-align: center; }
+.story-copy h2 { color: #211b17; font: 500 38px "Bodoni MT",Didot,Georgia,serif; }
+.story-copy p { color: var(--muted); }
+.story-cards { display: grid; width: calc(100% - 20px); grid-template-columns: repeat(3,1fr); gap: 18px; margin-inline: auto; }
+.story-card { padding: 26px; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; background: #0b0b0b; color: #fff; text-align: center; }
+.story-card h3 { color: #fff; }
+.story-card p,.story-card li { color: #dedbd7; font-size: 14px; }
+.story-card .symbol { color: #d4b895; font-size: 25px; }
+.story-card ul { padding: 0; list-style: none; }
+.timeline { max-width: 680px; margin: auto; padding-left: 24px; border-left: 2px solid #b49a7a; }
+.timeline-item { position: relative; padding: 0 0 24px; }
+.timeline-item:before { content: ""; position: absolute; top: 8px; left: -30px; width: 10px; height: 10px; border-radius: 50%; background: #16120f; }
+.timeline-item strong { color: #8c6d4f; }
+.timeline-item p { margin: 5px 0; color: #62574e; }
+.history-band { background: #090909; color: #fff; }
+.history-band h2 { margin: 0 0 36px; color: #fff; text-align: center; font: 600 36px "Segoe UI",Arial,sans-serif; }
+
+/* Entrada de marca */
+.intro-splash {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: #171411; pointer-events: none; animation: splashOut .7s ease 1.05s forwards;
+}
+.intro-splash img {
+  width: 128px; height: 128px; object-fit: cover; object-position: center;
+  border: 3px solid rgba(255,255,255,.82); border-radius: 50%;
+  box-shadow: 0 18px 50px rgba(0,0,0,.32); animation: splashIn .55s ease both;
+}
+.intro-splash:after {
+  content: "IPA CURICÓ · EN LA ROCA"; position: absolute; top: calc(50% + 89px); left: 0; right: 0;
+  color: #f3eee8; text-align: center; font: 650 11px "Segoe UI",Arial,sans-serif; letter-spacing: .2em;
+}
+.intro-seen .intro-splash { display: none; }
+@keyframes splashIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+
+@media (max-width: 850px) {
+  .nav-links { gap: 14px; font-size: 12px; }
+  .intro-grid { gap: 30px; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .hero-panel { min-height: 480px; }
+  .hero-photo { min-height: 480px; }
+}
+@media (max-width: 650px) {
+  .nav-wrap { gap: 8px; padding: 9px 12px; }
+  .brand { gap: 7px; font-size: 13px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand small { font-size: 8px; letter-spacing: .12em; }
+  .nav-actions { gap: 5px; }
+  .nav-team { min-height: 38px; padding: 8px 11px; font-size: 11px; }
+  .nav-cta { min-height: 38px; padding: 8px 12px; font-size: 11px; }
+  .nav-links { display: none; }
+  .menu-toggle { display: inline-flex; border: 0; background: transparent; color: #111; font-size: 22px; padding: 8px; }
+  .hero { margin-top: 16px; padding: 0 14px; }
+  .hero-panel { grid-template-columns: 1fr; min-height: 0; border-radius: 24px; }
+  .hero-copy { padding: 36px 25px 30px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 56px); }
+  .hero p { font-size: 15px; }
+  .hero-photo { min-height: 360px; }
+  .verse-banner { min-height: 260px; margin: 22px 14px 0; padding: 38px 12px; border-radius: 20px; }
+  .verse-word { font-size: clamp(52px, 15vw, 88px); letter-spacing: .08em; }
+  .verse-script { top: 58%; }
+  .section { padding: 64px 18px; }
+  .intro-grid,.kids-panel { grid-template-columns: 1fr; }
+  .photo-frame { min-height: 365px; }
+  .cards { grid-template-columns: 1fr; }
+  .moment-card img { height: 230px; }
+  .kids-panel { gap: 26px; padding: 27px 22px; }
+  .kids-art { min-height: 0; padding: 14px; }
+  .kids-art img { height: min(430px, 105vw); }
+  .give-panel { grid-template-columns: 1fr; padding: 28px; }
+  .give-panel .button { justify-self: start; }
+  .prayer-panel { padding: 30px 22px; }
+  .prayer-panel h2 { font-size: 32px; }
+  .portal-band,.footer-inner { align-items: flex-start; flex-direction: column; }
+  .footer-links { flex-wrap: wrap; }
+  .story-hero { padding: 68px 22px; }
+  .story-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .kids-page-panel { grid-template-columns: 1fr; }
+  .kids-page-image { min-height: min(480px, 95vw); }
+}
+@media (max-width: 460px) {
+  .kids-page-actions { align-items: flex-start; flex-direction: column; }
+  .kids-page-image { min-height: 360px; }
+  .prayer-form-panel { padding: 26px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .intro-splash { animation-duration: .25s; animation-delay: .45s; }
+  .intro-splash img { animation: none; }
+}
+
+
+/* El retrato conserva una escala cercana a su resolución original */
+.photo-frame{width:min(100%,250px);min-height:0;aspect-ratio:302/517;justify-self:center}
+@media(max-width:650px){.photo-frame{width:min(100%,270px)}}
+
+/* First-visit welcome message */
+.welcome-dialog {
+  position: fixed;
+  width: min(650px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(88dvh, 820px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid rgba(121, 95, 73, .24);
+  border-radius: 28px;
+  background: #faf8f5;
+  color: #30251e;
+  box-shadow: 0 28px 90px rgba(27, 21, 17, .28);
+}
+.welcome-dialog::backdrop { background: rgba(24, 21, 19, .58); backdrop-filter: blur(5px); }
+.welcome-dialog-content { padding: clamp(28px, 5vw, 54px); text-align: center; }
+.welcome-close {
+  position: sticky;
+  float: right;
+  top: 12px;
+  margin: 12px 12px -48px 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(121, 95, 73, .2);
+  border-radius: 50%;
+  background: rgba(250, 248, 245, .9);
+  color: #453329;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.welcome-kicker { display: block; margin-bottom: 12px; color: #a88665; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.welcome-dialog h1 { margin: 0; color: #30251e; font: 500 clamp(30px, 5vw, 44px)/1.08 "Bodoni MT", Didot, Georgia, serif; }
+.welcome-greeting { margin: 13px 0 0; color: #a88665; font: italic 26px/1.2 "Bodoni MT", Didot, Georgia, serif; }
+.welcome-message { max-width: 520px; margin: 18px auto 22px; color: #66594e; font-size: 15px; line-height: 1.75; }
+.welcome-visit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 auto 22px; padding: 16px; border: 1px solid rgba(121, 95, 73, .18); border-radius: 16px; background: rgba(255, 255, 255, .62); color: #59483b; font-size: 14px; line-height: 1.65; }
+.welcome-visit p { margin: 0; }
+.welcome-visit strong { color: #30251e; }
+.welcome-verse { max-width: 520px; margin: 0 auto; color: #705d4d; font: italic 15px/1.7 Georgia, serif; }
+.welcome-verse p { margin: 0; }
+.welcome-verse cite { display: block; margin-top: 7px; color: #a88665; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+.welcome-continue { padding: 13px 22px; border: 0; border-radius: 999px; background: #111; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.welcome-instagram { color: #5d4939; font-size: 14px; font-weight: 700; text-decoration-color: #b99d7e; text-underline-offset: 4px; }
+.daily-word-dialog { width: min(560px, calc(100vw - 32px)); }
+.daily-word-date { margin: 10px 0 22px; color: #a88665; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: capitalize; }
+.daily-word-verse { font-size: clamp(17px, 2.8vw, 21px); }
+.daily-word-copyright { max-width: 460px; margin: 17px auto 0; color: #84766a; font-size: 10px; line-height: 1.55; }
+.daily-word-read-more { text-decoration: none; }
+.daily-word-content [data-close-daily-word] { padding: 8px 4px; border: 0; background: transparent; font: inherit; cursor: pointer; }
+.daily-word-widget[hidden] { display: none; }
+.daily-word-widget {
+  position: fixed; z-index: 30; top: 18px; right: clamp(14px, 3vw, 36px);
+  width: min(270px, calc(100vw - 28px)); overflow: hidden;
+  border: 1px solid rgba(121,95,73,.22); border-radius: 18px;
+  background: rgba(250,248,245,.96); color: #30251e;
+  box-shadow: 0 12px 34px rgba(43,32,24,.18); backdrop-filter: blur(12px);
+  opacity: 0; transform: translate(18px,-10px) scale(.9); transform-origin: top right;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.75,.25,1);
+}
+.daily-word-widget.is-visible { opacity: 1; transform: translate(0) scale(1); }
+.daily-word-widget.is-dragging { cursor: grabbing; opacity: .96; transition: none; }
+.daily-word-widget-toggle {
+  display: flex; width: 100%; align-items: center; gap: 11px; padding: 11px 13px;
+  border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: grab; touch-action: none;
+}
+.daily-word-widget-mark { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: #eee5db; color: #a88665; }
+.daily-word-widget-toggle strong, .daily-word-widget-toggle small { display: block; }
+.daily-word-widget-toggle strong { font-weight: 700; font-size: 12px; }
+.daily-word-widget-toggle small { margin-top: 3px; color: #8a7563; font-size: 10px; }
+.daily-word-widget-chevron { margin-left: auto; color: #a88665; transition: transform .2s ease; }
+.daily-word-widget.is-expanded .daily-word-widget-chevron { transform: rotate(180deg); }
+.daily-word-widget-content { padding: 0 15px 15px 58px; }
+.daily-word-widget-content p { margin: 0 0 9px; color: #66594e; font: italic 13px/1.55 Georgia,serif; }
+.daily-word-widget-content a { color: #59483b; font-size: 11px; font-weight: 700; text-decoration-color: #b99d7e; text-underline-offset: 3px; }
+.daily-word-widget-hint { display: block; margin-top: 11px; color: #8a7563; font-size: 10px; }
+.daily-word-widget-reset { margin-top: 8px; padding: 0; border: 0; background: none; color: #765b41; font: inherit; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .daily-word-widget, .daily-word-widget-chevron { transition: none; }
+}
+@media (max-width: 520px) {
+  .welcome-dialog { border-radius: 20px; }
+  .welcome-dialog-content { padding: 32px 22px 26px; }
+  .welcome-visit { grid-template-columns: 1fr; gap: 10px; }
+  .welcome-actions { flex-direction: column; gap: 14px; }
+}
+
+/* Compacta la bienvenida para que su información principal se vea de una vez. */
+.welcome-dialog:not(.daily-word-dialog) {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(620px, calc(100dvh - 28px));
+  overflow-y: auto;
+  border-radius: 22px;
+}
+.welcome-dialog:not(.daily-word-dialog) .welcome-dialog-content { padding: 25px 32px 24px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-close { top: 8px; margin: 8px 8px -42px 0; width: 32px; height: 32px; font-size: 20px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-kicker { margin-bottom: 7px; font-size: 9px; }
+.welcome-dialog:not(.daily-word-dialog) h1 { font-size: clamp(25px, 3vw, 34px); }
+.welcome-dialog:not(.daily-word-dialog) .welcome-greeting { margin-top: 8px; font-size: 20px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-message { margin: 10px auto 13px; font-size: 13px; line-height: 1.5; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-visit { gap: 8px; margin-bottom: 12px; padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.45; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-verse { font-size: 12px; line-height: 1.45; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-verse cite { margin-top: 4px; font-size: 9px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-actions { gap: 12px; margin-top: 14px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-continue { padding: 10px 18px; font-size: 12px; }
+.welcome-dialog:not(.daily-word-dialog) .welcome-instagram { font-size: 12px; }
+@media (max-width: 520px) {
+  .welcome-dialog:not(.daily-word-dialog) .welcome-dialog-content { padding: 24px 18px 20px; }
+  .welcome-dialog:not(.daily-word-dialog) .welcome-visit { grid-template-columns: 1fr; }
+  .welcome-dialog:not(.daily-word-dialog) .welcome-actions { flex-direction: row; gap: 10px; }
+}
+
+/* Identidad editorial cálida para todo el sitio público */
+:root {
+  --ink: #241b16;
+  --coffee: #9b7652;
+  --coffee-light: #c8a982;
+  --muted: #6e6258;
+  --black: #17120f;
+  --paper: #f6f1eb;
+  --line: rgba(67, 48, 34, .14);
+  --shadow: 0 24px 58px rgba(47, 33, 23, .12);
+}
+body { background: var(--paper) var(--site-bg-image, url("images/marmol-suave.jpg")) center top / cover fixed; }
+.site-header { background: var(--header-bg); border-bottom-color: rgba(93,69,48,.14); }
+.brand { color: #17120f; }
+.brand small { color: #8b6949; font-style: italic; letter-spacing: .2em; }
+.nav-links { gap: clamp(13px, 2vw, 25px); }
+.nav-links a { position: relative; }
+.nav-links a:after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: #a27b55; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-links a:hover:after, .nav-links a:focus-visible:after { transform: scaleX(1); }
+.nav-cta, .button { background: var(--black); box-shadow: 0 7px 18px rgba(31,21,15,.12); }
+.nav-cta:hover, .button:hover { background: var(--coffee); }
+.nav-team { border-color: rgba(93,69,48,.27); }
+.hero { margin-top: 26px; }
+.hero-panel { border-color: rgba(255,252,248,.88); box-shadow: 0 24px 64px rgba(55,39,27,.15); }
+.hero h1 { color: #2b211b; }
+.hero-copy:before { background: #b88d61; }
+.photo-stamp { border-color: rgba(234,214,191,.68); background: rgba(35,26,20,.53); }
+.verse-live { position: relative; }
+.verse-copy .verse-script { color: #9f7956; }
+.live-card { background: linear-gradient(135deg,#261d17,#100d0b 72%); border: 1px solid rgba(204,170,132,.22); }
+.live-visual { background: radial-gradient(ellipse at 50% 38%,rgba(175,133,88,.24),transparent 54%),linear-gradient(145deg,#2d231b,#17120f); }
+.section { position: relative; }
+.section-heading h2, .intro-copy h2 { color: #281e18; }
+.section-heading p, .intro-copy p { line-height: 1.8; }
+#iglesia .intro-copy { position: relative; padding: clamp(24px,4vw,48px); border: 1px solid rgba(255,255,255,.62); border-radius: 26px; background: rgba(249,246,241,.65); box-shadow: 0 16px 44px rgba(53,39,28,.07); backdrop-filter: blur(8px); }
+#iglesia .photo-frame { border: 1px solid rgba(255,255,255,.78); }
+#momentos { background: linear-gradient(135deg,rgba(31,23,18,.97),rgba(58,42,30,.97)); }
+#momentos .section-heading .eyebrow { color: #d0ad87; }
+#momentos .section-heading h2 { color: #f7eee4; }
+#momentos .section-heading p { color: #d4c5b7; }
+#momentos .moment-card { border-color: rgba(225,200,173,.2); background: #211914; box-shadow: 0 20px 40px rgba(0,0,0,.2); transition: transform .35s ease, box-shadow .35s ease; }
+#momentos .moment-card:hover { transform: translateY(-7px); box-shadow: 0 28px 48px rgba(0,0,0,.3); }
+#momentos .moment-card img { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+#momentos .moment-card:hover img { transform: scale(1.035); }
+#kids .kids-panel { background: radial-gradient(ellipse at 100% 0,rgba(151,111,72,.28),transparent 43%),linear-gradient(130deg,#211914,#0e0c0a); border-color: rgba(203,169,130,.24); }
+#kids .kids-art { background: linear-gradient(145deg,#33271e,#17120f); border-color: rgba(213,184,151,.22); }
+#kids .kids-art img { transition: transform .6s ease; }
+#kids .kids-art:hover img { transform: scale(1.025); }
+#canciones { background: linear-gradient(rgba(245,239,232,.62),rgba(245,239,232,.78)),url("images/marmol-suave.jpg") center/cover fixed; }
+#canciones .section-heading h2 { font: 500 clamp(36px,4.5vw,54px)/1.1 "Bodoni MT",Didot,Georgia,serif; }
+.worship-feature { border-radius: 30px; background: radial-gradient(ellipse at 20% 0,rgba(147,107,69,.24),transparent 40%),linear-gradient(120deg,#2c2119,#120f0d 58%,#302219); }
+.worship-marquee-track { gap: clamp(38px,7vw,100px); }
+.worship-marquee-track span { font-size: clamp(36px,8vw,106px); letter-spacing: .025em; -webkit-text-stroke: 1.35px #d3b18a; }
+.worship-marquee-track span:nth-child(2), .worship-marquee-track span:nth-child(5) { -webkit-text-stroke-color: #f0dfca; }
+.worship-feature-caption { color: #dfcbb3; }
+.worship-section .card { background: linear-gradient(140deg,#2b211a,#120f0d); transition: transform .28s ease,border-color .28s ease,box-shadow .28s ease; }
+.worship-section .card:hover { transform: translateY(-5px); border-color: rgba(221,188,151,.5); box-shadow: 0 22px 42px rgba(30,21,15,.25); }
+.worship-section .lyrics-panel { background: rgba(34,26,20,.97); }
+#biblias { background: linear-gradient(180deg,rgba(232,219,205,.58),rgba(246,241,235,.7)); }
+#biblias .bible-download-card { background: linear-gradient(140deg,#30241b,#17120f); border-color: rgba(213,184,151,.24); transition: transform .28s ease,border-color .28s ease; }
+#biblias .bible-download-card:hover { transform: translateY(-5px); border-color: #c7a47c; }
+#biblias .bible-resources-note { color: #716256; }
+#agenda .calendar-panel, #agenda .agenda-list-panel { border-color: rgba(136,103,72,.18); background: rgba(250,247,242,.82); box-shadow: 0 18px 46px rgba(54,39,26,.08); backdrop-filter: blur(9px); }
+#agenda .agenda-event-item { transition: transform .2s ease,border-color .2s ease; }
+#agenda .agenda-event-item:hover { transform: translateX(3px); border-color: rgba(156,118,79,.42); }
+#contacto { background: linear-gradient(135deg,#261d17,#130f0d); }
+#contacto .prayer-panel { border-color: rgba(216,186,151,.3); background: linear-gradient(rgba(250,247,242,.95),rgba(250,247,242,.96)),url("images/marmol-suave.jpg") center/cover; box-shadow: 0 22px 56px rgba(0,0,0,.22); }
+#contacto .prayer-panel .eyebrow { color: #a27b55; }
+#ofrendar .giving-strip { border-color: rgba(143,107,74,.18); background: rgba(250,247,242,.82); box-shadow: 0 10px 30px rgba(53,39,28,.06); }
+.site-footer { background: linear-gradient(125deg,#2b211a,#100d0b); border-top: 1px solid rgba(216,186,151,.18); }
+.footer-brand { color: #f4e8da; }
+.footer-links a { text-underline-offset: 4px; }
+.footer-links a:hover { color: #d2ad83; text-decoration: underline; }
+.footer-links .footer-api-link { color: #8fb2f2; font-weight: 700; }
+.footer-links .footer-api-link:hover { color: #c1d4fb; }
+.menu-toggle { color: #33251b; }
+
+/* Entradas suaves al recorrer cada sección */
+.motion-ready main > .reveal-on-scroll { opacity: 0; transform: translateY(22px); transition: opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+.motion-ready main > .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready main > .reveal-on-scroll, .motion-ready main > .reveal-on-scroll.is-visible { opacity: 1; transform: none; transition: none; }
+  #momentos .moment-card, #momentos .moment-card img, #kids .kids-art img, #agenda .agenda-event-item { transition: none; }
+}
+@media (max-width: 850px) {
+  #iglesia .intro-copy { padding: 28px; }
+  #momentos .moment-card:hover { transform: none; }
+}
+@media (max-width: 650px) {
+  body { background-attachment: scroll; }
+  #canciones { background-attachment: scroll; }
+  #momentos { padding-right: 18px; padding-left: 18px; }
+  #contacto { padding-right: 16px; padding-left: 16px; }
+  #iglesia .intro-copy { padding: 24px 21px; }
+  .nav-links[style] { border: 1px solid rgba(114,84,56,.18); background: rgba(250,247,242,.98) !important; box-shadow: 0 18px 40px rgba(46,32,22,.16); }
+  .worship-marquee-track { gap: 34px; }
+  .worship-marquee-track span { font-size: clamp(32px,8.5vw,58px); -webkit-text-stroke-width: 1px; }
+}
+
+/* La portada une la historia de la iglesia con la imagen del bautismo */
+.hero-panel { position: relative; }
+.hero-photo { background: #25211e; }
+.hero-photo img { filter: grayscale(1) contrast(.94) brightness(.84); transition: transform .8s ease,filter .5s ease; }
+.hero-panel:hover .hero-photo img { filter: grayscale(.72) contrast(.96) brightness(.88); }
+.hero-photo:after { inset: 0; background: linear-gradient(90deg,rgba(15,12,10,.04),transparent 38%),linear-gradient(0deg,rgba(12,10,8,.56),transparent 52%); }
+.hero-photo-brand {
+  position: absolute; z-index: 2; top: 24px; right: 24px;
+  display: flex; align-items: center; gap: 11px; max-width: calc(100% - 40px);
+  padding: 8px 15px 8px 8px; border: 1px solid rgba(255,250,244,.55); border-radius: 999px;
+  background: rgba(247,242,235,.93); color: #201811; box-shadow: 0 10px 28px rgba(0,0,0,.2); backdrop-filter: blur(12px);
+}
+.hero-photo-brand img { position: static; width: 45px; height: 45px; flex: 0 0 45px; border-radius: 50%; object-fit: cover; filter: none; }
+.hero-photo-brand > span { font-size: 15px; font-weight: 850; letter-spacing: .08em; line-height: 1.15; }
+.hero-photo-brand small { display: block; margin-top: 4px; color: #826444; font-size: 8px; font-weight: 750; letter-spacing: .16em; }
+@media (max-width: 650px) {
+  .hero-photo-brand { top: 16px; right: 16px; }
+  .hero-photo-brand img { width: 40px; height: 40px; flex-basis: 40px; }
+  .hero-photo-brand > span { font-size: 13px; }
+}
+
+/* Portada cinematográfica: piscina, emblema y cappuccino satinado */
+.hero { max-width: 1360px; margin-top: 24px; padding: 0 24px; }
+.hero-panel {
+  position: relative; display: flex; min-height: 690px; align-items: center; overflow: hidden;
+  padding: clamp(30px,5vw,70px); border: 1px solid rgba(238,224,207,.24); border-radius: 34px;
+  background: #08090a; box-shadow: 0 30px 74px rgba(12,10,9,.28);
+}
+.hero-photo { position: absolute; z-index: 0; inset: 0; min-height: 100%; overflow: hidden; background: #08090a; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 48%; filter: grayscale(1) contrast(1.02) brightness(.58); }
+.hero-panel:hover .hero-photo img { transform: scale(1.025); filter: grayscale(1) contrast(1.04) brightness(.62); }
+.hero-photo:after { position: absolute; inset: 0; z-index: 1; content: ""; background: linear-gradient(90deg,rgba(6,7,8,.52),rgba(6,7,8,.08) 55%,rgba(6,7,8,.2)),linear-gradient(0deg,rgba(6,7,8,.48),transparent 36%); }
+.hero-photo-caption { z-index: 2; right: 34px; bottom: 28px; left: auto; color: rgba(255,250,244,.88); font-size: 12px; font-weight: 650; letter-spacing: .06em; text-align: right; }
+.hero-copy {
+  position: relative; z-index: 3; display: flex; width: min(100%,570px); flex: 0 1 570px;
+  flex-direction: column; align-items: center; align-self: center; margin: 0 0 0 clamp(0px,3vw,38px);
+  padding: clamp(32px,4.3vw,58px); border: 1px solid rgba(255,249,241,.68); border-radius: 30px;
+  background: linear-gradient(142deg,rgba(232,215,194,.97),rgba(203,177,150,.96) 50%,rgba(223,203,181,.97));
+  color: #17120f; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.9),inset 0 -18px 35px rgba(115,83,56,.08),0 28px 72px rgba(0,0,0,.35);
+  backdrop-filter: blur(16px);
+}
+.hero-copy:before { width: 36px; height: 1px; margin: 0 0 19px; background: #806247; }
+.hero-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; color: #17120f; text-align: left; }
+.hero-identity img { width: 62px; height: 62px; flex: 0 0 62px; border: 2px solid rgba(255,255,255,.8); border-radius: 50%; object-fit: cover; box-shadow: 0 5px 18px rgba(41,29,20,.18); }
+.hero-identity > span { font-size: 16px; font-weight: 850; letter-spacing: .045em; line-height: 1.2; }
+.hero-identity small { display: block; margin-top: 4px; color: #6d523c; font-size: 9px; font-weight: 750; letter-spacing: .16em; }
+.hero-copy > .eyebrow { color: #77583e; }
+.hero h1 { margin: 11px 0 14px; color: #17120f; font-size: clamp(39px,4.4vw,60px); line-height: 1.04; }
+.hero p { margin: 0 0 22px; color: #382a20; font-size: 16px; line-height: 1.7; }
+.hero-copy .button { background: #090909; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.hero-copy .button:hover { background: #30251e; }
+.hero-note { margin-top: 19px; color: #654c37; font-size: 18px; }
+.hero-crown { position: absolute; z-index: 2; top: 50%; right: 2%; width: clamp(300px,42vw,570px); aspect-ratio: 520/360; transform: translateY(-50%) rotate(-6deg); opacity: .24; pointer-events: none; }
+.hero-crown svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #d6b998; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* El contraste general usa negro y cappuccino, sin acumular tonos café */
+.live-card { background: linear-gradient(135deg,#161718,#08090a 72%); border-color: rgba(210,183,153,.27); }
+#momentos { background: linear-gradient(135deg,#090a0b,#171819); }
+#momentos .moment-card { background: #101112; border-color: rgba(221,202,180,.23); }
+#kids .kids-panel { background: radial-gradient(ellipse at 100% 0,rgba(197,166,132,.2),transparent 43%),linear-gradient(130deg,#171819,#090a0b); }
+#canciones { background: linear-gradient(rgba(246,241,235,.68),rgba(246,241,235,.8)),url("images/marmol-suave.jpg") center/cover fixed; }
+.worship-feature { background: radial-gradient(ellipse at 20% 0,rgba(197,166,132,.17),transparent 40%),linear-gradient(120deg,#191a1b,#08090a 58%,#171819); }
+.worship-section .card { background: linear-gradient(140deg,#191a1b,#08090a); }
+#biblias .bible-download-card { background: linear-gradient(140deg,#1b1c1d,#0a0b0c); }
+#contacto { background: linear-gradient(135deg,#101112,#050606); }
+.site-footer { background: linear-gradient(125deg,#171819,#08090a); }
+@media (max-width: 800px) {
+  .hero-panel { min-height: 650px; }
+  .hero-copy { width: min(100%,520px); flex-basis: 520px; margin-left: 0; }
+  .hero-crown { right: -8%; width: 53vw; }
+}
+@media (max-width: 650px) {
+  .hero { margin-top: 14px; padding: 0 13px; }
+  .hero-panel { min-height: 0; min-height: 770px; align-items: flex-end; padding: 280px 12px 12px; border-radius: 27px; }
+  .hero-photo { min-height: 100%; }
+  .hero-photo img { object-position: 52% center; }
+  .hero-photo:after { background: linear-gradient(0deg,rgba(5,6,7,.3),transparent 60%); }
+  .hero-photo-caption { right: 18px; bottom: auto; top: 245px; left: 18px; text-align: center; font-size: 11px; }
+  .hero-copy { width: 100%; flex: 0 1 auto; margin: 0; padding: 24px 19px 26px; border-radius: 24px; }
+  .hero-copy:before { margin-bottom: 13px; }
+  .hero-identity { gap: 9px; margin-bottom: 16px; }
+  .hero-identity img { width: 50px; height: 50px; flex-basis: 50px; }
+  .hero-identity > span { font-size: 14px; }
+  .hero-identity small { font-size: 8px; }
+  .hero h1 { margin: 9px 0 12px; font-size: clamp(34px,9vw,46px); }
+  .hero p { font-size: 14px; }
+  .hero-note { margin-top: 14px; font-size: 16px; }
+  .hero-crown { top: 142px; right: 50%; width: min(88vw,420px); transform: translate(50%,-50%) rotate(-6deg); opacity: .16; }
+  #canciones { background-attachment: scroll; }
+}
+
+/* Agenda: event calendar and upcoming activities */
+.agenda-layout { display: grid; grid-template-columns: minmax(300px, .92fr) minmax(340px, 1.08fr); gap: 22px; align-items: stretch; }
+.calendar-panel, .agenda-list-panel { min-width: 0; padding: clamp(20px, 3vw, 30px); border: 1px solid rgba(121, 95, 73, .18); border-radius: 24px; background: rgba(255, 255, 255, .62); box-shadow: 0 16px 38px rgba(43, 32, 24, .06); }
+.calendar-toolbar { display: grid; grid-template-columns: 42px 1fr 42px; gap: 12px; align-items: center; margin-bottom: 22px; }
+.calendar-toolbar h3 { margin: 0; color: #34271f; font: 500 clamp(23px, 3vw, 30px)/1.1 "Bodoni MT", Didot, Georgia, serif; text-align: center; text-transform: capitalize; }
+.calendar-month-button { width: 42px; height: 42px; border: 1px solid rgba(121, 95, 73, .22); border-radius: 50%; background: #fbf9f6; color: #594739; font: 28px/1 Georgia, serif; cursor: pointer; }
+.calendar-month-button:hover:not(:disabled), .calendar-month-button:focus-visible { background: #171411; color: #fff; }
+.calendar-month-button:disabled { opacity: .35; cursor: not-allowed; }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+.calendar-weekdays { margin-bottom: 8px; color: #9b8064; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.calendar-day, .calendar-blank { position: relative; display: grid; min-height: 42px; place-items: center; border-radius: 50%; }
+.calendar-day { border: 1px solid transparent; background: transparent; color: #3d332c; font: 500 14px/1 inherit; cursor: pointer; }
+.calendar-day:hover, .calendar-day:focus-visible { border-color: #c4a783; outline: none; }
+.calendar-day.is-today { box-shadow: inset 0 0 0 1px #b69774; }
+.calendar-day.is-selected { background: #151311; color: #fff; }
+.calendar-day.has-events::after { position: absolute; bottom: 4px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #b28c64; content: ""; transform: translateX(-50%); }
+.calendar-day.is-selected.has-events::after { background: #f0d5b2; }
+.calendar-legend { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; color: #75685d; font-size: 12px; }
+.calendar-legend span { width: 7px; height: 7px; border-radius: 50%; background: #b28c64; }
+.agenda-list-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 14px; }
+.agenda-list-heading .eyebrow { width: 100%; color: #a88665; }
+.agenda-list-heading h3 { margin: 0; color: #34271f; font: 500 27px/1.1 "Bodoni MT", Didot, Georgia, serif; }
+.agenda-reset { padding: 6px 0; border: 0; border-bottom: 1px solid #b69774; background: transparent; color: #594739; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.agenda-event-list { display: grid; gap: 10px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.agenda-event-item { padding: 12px; border: 1px solid rgba(121, 95, 73, .14); border-radius: 16px; background: rgba(255, 255, 255, .76); }
+.agenda-event-select { display: flex; width: 100%; align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.agenda-event-date { display: grid; width: 52px; height: 56px; flex: 0 0 52px; place-content: center; border-radius: 12px; background: #f1ebe4; color: #4e3e31; text-align: center; }
+.agenda-event-date span { font: 500 23px/1 "Bodoni MT", Didot, Georgia, serif; }
+.agenda-event-date small { margin-top: 3px; color: #a07c58; font-size: 9px; font-weight: 750; letter-spacing: .04em; text-transform: capitalize; }
+.agenda-event-copy { display: grid; gap: 3px; }
+.agenda-event-copy strong { color: #30251e; font-size: 14px; }
+.agenda-event-copy small, .agenda-event-copy > span { color: #75685d; font-size: 12px; line-height: 1.45; }
+.agenda-event-link { display: inline-block; margin: 8px 0 0 66px; color: #7f6448; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+.agenda-empty { margin: 0; padding: 24px 12px; border: 1px dashed rgba(121, 95, 73, .25); border-radius: 16px; color: #75685d; font-size: 14px; line-height: 1.6; }
+.agenda-event-list.is-filtered .agenda-event-item[hidden] { display: none; }
+.agenda-event-list.is-filtered .agenda-empty { display: none; }
+@media (max-width: 760px) { .agenda-layout { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .calendar-panel, .agenda-list-panel { padding: 18px 14px; } .calendar-weekdays, .calendar-grid { gap: 3px; } .calendar-day, .calendar-blank { min-height: 38px; font-size: 12px; } }
+
+
+/* Portada editorial con una sola pieza visual y un acento manuscrito */
+.hero-copy{position:relative}
+.hero-copy:before{content:"";display:block;width:42px;height:2px;margin:0 0 18px;background:#a88a68}
+.hero-note{font-size:20px;margin-top:24px}
+.photo-stamp{
+  position:absolute;z-index:2;top:22px;right:22px;width:94px;height:94px;
+  display:grid;place-items:center;padding:14px;border:1px solid rgba(255,255,255,.72);
+  border-radius:50%;background:rgba(18,16,14,.42);backdrop-filter:blur(8px);
+  color:#fff;text-align:center;text-transform:uppercase;font-size:9px;
+  font-weight:750;letter-spacing:.13em;line-height:1.45;
+}
+.hero-photo-caption{font-family:"Segoe Script","Brush Script MT",cursive;font-size:18px}
+
+/* La cita acompaña y deja su antiguo espacio a la transmisión */
+.verse-live{
+  max-width:1190px;margin:30px auto 0;padding:26px 24px;
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:32px;align-items:center;
+}
+.verse-copy{text-align:center;padding:20px 10px}
+.verse-copy .eyebrow{color:#9b7b59}
+.verse-copy .verse-type{margin-top:12px}
+.verse-copy .verse-top,.verse-copy .verse-word{color:#30251d;text-shadow:none}
+.verse-copy .verse-top{font-size:clamp(22px,3vw,34px)}
+.verse-copy .verse-word{font-size:clamp(48px,6.2vw,78px);letter-spacing:.09em}
+.verse-copy .verse-script{color:#ad8b68;font-size:clamp(24px,3vw,38px)}
+.verse-copy .verse-caption{margin-top:18px;color:#6e5c4a;font-size:12px}
+.live-card{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center;
+  min-height:252px;padding:25px;border-radius:26px;background:#0b0b0b;color:#fff;
+  box-shadow:0 18px 44px rgba(15,12,10,.18);
+}
+.live-content{padding:4px}
+.live-label{display:flex;align-items:center;gap:8px;color:#d4b895;font-size:10px;font-weight:800;letter-spacing:.18em}
+.live-label i{width:8px;height:8px;border-radius:50%;background:#c5a276;box-shadow:0 0 0 4px rgba(197,162,118,.14)}
+.live-content h2{margin:14px 0 8px;color:#fff;font:600 clamp(22px,2.5vw,30px)/1.14 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+.live-content p{margin:0 0 17px;color:#e3ded8;font-size:13px}
+.live-card .button{min-height:42px;padding:10px 16px;font-size:12px}
+.live-hint{color:#c7b9a8;font-size:12px;font-style:italic}
+.live-visual{
+  min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  border:1px solid rgba(255,255,255,.12);border-radius:19px;
+  background:radial-gradient(ellipse at 50% 38%,rgba(149,119,82,.23),transparent 54%),linear-gradient(145deg,#1b1917,#10100f);
+  color:#d2c1ab;font-size:9px;font-weight:750;letter-spacing:.2em;
+}
+.play-mark{width:54px;height:54px;display:grid;place-items:center;padding-left:3px;border:1px solid #b99a75;border-radius:50%;color:#d7c2a6;font-size:17px}
+.live-player{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:18px;background:#111}
+.live-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.empty-card{grid-column:1/-1}
+.event-location{margin-top:8px!important;color:#cbb395!important;font-size:12px!important}
+.giving-section { padding-top: 10px; }
+.giving-strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1060px; padding: 18px 24px; border: 1px solid rgba(121,95,73,.15); border-radius: 18px; background: rgba(250,248,245,.68); }
+.giving-copy { min-width: 0; }
+.giving-copy .eyebrow { font-size: 9px; }
+.giving-copy h2 { margin: 2px 0 3px; color: #352a22; font: 500 22px/1.2 "Bodoni MT", Didot, Georgia, serif; }
+.giving-copy > p { margin: 0; color: #786b60; font-size: 12px; line-height: 1.5; }
+.bank-details { margin-top: 9px; color: #594739; font-size: 12px; line-height: 1.65; }
+.giving-actions { display: grid; flex: 0 0 auto; justify-items: end; gap: 4px; }
+.copy-giving-button { padding: 9px 14px; border: 1px solid rgba(83,64,45,.24); border-radius: 999px; background: rgba(255,255,255,.62); color: #3d3026; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.copy-giving-button:hover, .copy-giving-button:focus-visible { background: #16120f; color: #fff; transform: translateY(-1px); }
+.copy-giving-status { min-height: 16px; color: #71675f; font-size: 10px; }
+@media(max-width:650px){.giving-strip{align-items:flex-start;flex-direction:column;gap:12px;padding:17px 19px}.giving-actions{justify-items:start}.giving-section{padding-top:0}}
+#transmision{scroll-margin-top:100px}
+@media(max-width:800px){
+  .verse-live{grid-template-columns:1fr;gap:12px;margin:18px auto 0;padding:20px 22px}
+  .verse-copy{padding:12px 0}
+  .live-card{grid-template-columns:1fr;gap:16px}
+  .live-visual{min-height:170px}
+}
+@media(max-width:650px){
+  .photo-stamp{top:14px;right:14px;width:78px;height:78px;font-size:8px}
+  .hero-photo-caption{font-size:16px}
+  .verse-live{padding:14px 18px}
+  .live-card{padding:20px;border-radius:21px}
+  .live-player{grid-row:1}
+}
+
+/* Portada: tarjeta conectada, con texto y foto en dos mitades limpias */
+.hero-panel{grid-template-columns:.9fr 1.1fr;min-height:560px}
+.hero-copy{z-index:auto;align-self:center;display:block;margin:0;padding:clamp(34px,5vw,68px);
+  border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.hero-photo{min-height:560px}
+.hero-photo img{object-position:53% center;transition:transform .8s ease}
+.hero-panel:hover .hero-photo img{transform:scale(1.015)}
+.photo-stamp{top:22px;right:22px;width:94px;height:94px;border:1px solid rgba(255,255,255,.82);
+  background:rgba(11,11,11,.58);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.hero-photo-caption{left:28px;bottom:26px;font-size:18px}
+@media(max-width:800px){
+  .hero-panel{grid-template-columns:.92fr 1.08fr;min-height:480px}
+  .hero-copy{margin:0;padding:30px}
+  .hero-photo{min-height:480px}
+}
+@media(max-width:650px){
+  .hero-panel{grid-template-columns:1fr;min-height:0}
+  .hero-copy{margin:0;padding:36px 25px 30px}
+  .hero-photo{min-height:390px}
+}
+
+/* Tarjetas claras y translúcidas para mantener la página cálida y legible */
+.card,
+.live-card,
+.live-visual,
+#momentos .moment-card,
+#kids .kids-panel,
+#kids .kids-art,
+.worship-feature,
+#biblias .bible-download-card,
+#contacto .prayer-panel,
+.prayer-form-panel,
+.story-card,
+.calendar-panel,
+.agenda-list-panel,
+.agenda-event-item,
+.giving-strip,
+.kids-page-panel {
+  border-color: rgba(111, 86, 62, .18) !important;
+  background: rgba(250, 248, 245, .78) !important;
+  color: #30251e !important;
+  box-shadow: 0 14px 34px rgba(52, 39, 27, .08);
+  backdrop-filter: blur(12px);
+}
+.card h3, .story-card h3, .card p, .story-card p, .story-card li,
+.live-content h2, .live-content p, .live-hint, .live-label,
+.live-visual, .play-mark, #momentos .moment-tag,
+.worship-section .card h3, .worship-section .card p,
+#biblias .bible-download-card h3, #biblias .bible-download-card p,
+#biblias .bible-download-card strong {
+  color: #4c3b2c !important;
+}
+.live-visual { border-style: solid; }
+.live-label i { background: #aa8a68; }
+.play-mark { border-color: #aa8a68; }
+
+/* Cappuccino elegido para oración; texto oscuro para conservar contraste */
+#contacto .prayer-panel {
+  border-color: rgba(170, 116, 68, .42) !important;
+  background: linear-gradient(rgba(170, 116, 68, .18), rgba(170, 116, 68, .18)), rgba(250, 248, 245, .96) !important;
+  color: #30251e !important;
+}
+#contacto .prayer-panel h2,
+#contacto .prayer-panel p,
+#contacto .prayer-panel .eyebrow { color: #4c3b2c !important; }
+#contacto .prayer-panel .eyebrow { color: #704214 !important; }
+
+/* Corrige el texto claro que quedaba sobre superficies claras */
+#kids .kids-panel,
+#kids .kids-panel h2,
+#kids .kids-panel p { color: #4c3b2c !important; }
+#kids .kids-panel .eyebrow { color: #704214 !important; }
+#momentos .section-heading p { color: #5f5144 !important; }
+#momentos .moment-tag { color: #704214 !important; }
+.worship-feature-caption { color: #4c3b2c !important; }
+.worship-marquee-track span { -webkit-text-stroke-color: #704214 !important; }
+.worship-marquee-track i { color: #704214 !important; }
+.event-location { color: #5f5144 !important; }

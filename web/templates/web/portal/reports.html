@@ -1,0 +1,53 @@
+{% extends "web/portal/base.html" %}
+{% block extra_head %}<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">{% endblock %}
+{% block title %}Reportes · IPA Curicó{% endblock %}
+{% block content %}
+<section class="portal-section reports-page">
+    <a class="kids-back-link" href="{% url 'web:portal_dashboard' %}">← Volver a mi espacio</a>
+    <div class="portal-section-heading"><div><span class="portal-eyebrow">ADMINISTRACIÓN · {{ request.user.username }}</span><h1>Reportes</h1></div><p>Filtra la información y descárgala en CSV, Excel o PDF.</p></div>
+    <div class="report-summary row g-3" aria-label="Resumen de los resultados filtrados">
+        <div class="col-6 col-lg"><div class="report-summary-card"><span>Avances</span><strong>{{ progress_summary.total }}</strong></div></div>
+        <div class="col-6 col-lg"><div class="report-summary-card"><span>Logrados</span><strong>{{ progress_summary.achieved }}</strong></div></div>
+        <div class="col-6 col-lg"><div class="report-summary-card"><span>En proceso</span><strong>{{ progress_summary.in_progress }}</strong></div></div>
+        <div class="col-6 col-lg"><div class="report-summary-card"><span>No concretados</span><strong>{{ progress_summary.not_completed }}</strong></div></div>
+        <div class="col-6 col-lg"><div class="report-summary-card"><span>Eventos</span><strong>{{ event_count }}</strong></div></div>
+    </div>
+    <form class="report-filters card border-0 shadow-sm p-3 p-lg-4" method="get" action="{% url 'web:reports' %}">
+        <label>Desde<input type="date" name="desde" value="{{ start }}"></label>
+        <label>Hasta<input type="date" name="hasta" value="{{ end }}"></label>
+        <label>Equipo<select name="equipo"><option value="">Todos</option>{% for team in teams %}<option value="{{ team.id }}" {% if team_id == team.id|stringformat:"s" %}selected{% endif %}>{{ team.name }}</option>{% endfor %}</select></label>
+        <label>Estado<select name="estado"><option value="">Todos</option>{% for value,label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+        <button class="portal-button" type="submit">Aplicar filtros</button>
+        <a class="report-reset" href="{% url 'web:reports' %}">Limpiar</a>
+        <p class="form-text report-filter-help">Las fechas filtran ambos informes. El equipo y el estado filtran los avances.</p>
+    </form>
+    <div class="report-preview-grid">
+        <section class="report-preview" aria-labelledby="progress-report-title">
+            <div class="report-preview-heading"><div><span class="portal-eyebrow">RESULTADOS FILTRADOS</span><h2 id="progress-report-title">Avances de equipos</h2></div><span class="report-result-count">{{ progress_summary.total }} registros</span></div>
+            <div class="table-responsive report-table-wrap">
+                <table class="table table-hover table-sm align-middle mb-0">
+                    <thead><tr><th>Equipo</th><th>Avance</th><th>Estado</th><th>Fecha objetivo</th><th>Actualizado</th></tr></thead>
+                    <tbody>
+                    {% for row in progress_rows %}<tr><td>{{ row.team.name }}</td><td><strong>{{ row.title }}</strong><small>{{ row.description|default:"Sin detalle"|truncatechars:100 }}</small></td><td><span class="status-badge status-badge--{{ row.status }}">{{ row.get_status_display }}</span></td><td>{{ row.target_date|date:"d/m/Y"|default:"—" }}</td><td>{{ row.updated_at|date:"d/m/Y H:i" }}</td></tr>
+                    {% empty %}<tr><td class="report-empty" colspan="5">No hay avances que coincidan con estos filtros.</td></tr>{% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="report-download-row"><span>Descarga el conjunto completo que coincide con los filtros.</span><nav>{% for format,label in report_formats %}<a class="btn btn-sm btn-outline-dark" href="{% url 'web:report_export' 'avances' format %}?desde={{ start|urlencode }}&amp;hasta={{ end|urlencode }}&amp;equipo={{ team_id|urlencode }}&amp;estado={{ status|urlencode }}">{{ label }}</a>{% endfor %}</nav></div>
+        </section>
+        <section class="report-preview" aria-labelledby="agenda-report-title">
+            <div class="report-preview-heading"><div><span class="portal-eyebrow">RESULTADOS FILTRADOS</span><h2 id="agenda-report-title">Agenda de eventos</h2></div><span class="report-result-count">{{ event_count }} registros</span></div>
+            <div class="table-responsive report-table-wrap">
+                <table class="table table-hover table-sm align-middle mb-0">
+                    <thead><tr><th>Evento</th><th>Fecha y hora</th><th>Lugar</th><th>Publicado</th></tr></thead>
+                    <tbody>
+                    {% for row in event_rows %}<tr><td><strong>{{ row.title }}</strong><small>{{ row.description|default:"Sin descripción"|truncatechars:100 }}</small></td><td>{{ row.date|date:"d/m/Y H:i" }}</td><td>{{ row.location|default:"—" }}</td><td>{% if row.is_published %}<span class="badge text-bg-success">Sí</span>{% else %}<span class="badge text-bg-secondary">No</span>{% endif %}</td></tr>
+                    {% empty %}<tr><td class="report-empty" colspan="4">No hay eventos que coincidan con estas fechas.</td></tr>{% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="report-download-row"><span>Descarga el conjunto completo que coincide con las fechas.</span><nav>{% for format,label in report_formats %}<a class="btn btn-sm btn-outline-dark" href="{% url 'web:report_export' 'agenda' format %}?desde={{ start|urlencode }}&amp;hasta={{ end|urlencode }}">{{ label }}</a>{% endfor %}</nav></div>
+        </section>
+    </div>
+</section>
+{% endblock %}

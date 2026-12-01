@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" style="--coffee: {{ site_content.color_primary }}; --coffee-light: {{ site_content.color_primary }}; --black: {{ site_content.color_dark }}; --paper: {{ site_content.color_background }}; --ink: {{ site_content.color_text }}; --header-bg: {{ site_content.color_header }}; --hero-bg: {{ site_content.color_hero }}; --section-bg: {{ site_content.color_sections }}; --card-bg: {{ site_content.color_cards }}{% if site_content.background_image %}; --site-bg-image: url('{{ site_content.background_image.url }}'){% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ site_content.color_background }}">
+    <title>{% block title %}IPA Curicó · en la Roca{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'web/images/favicon-ipa.png' %}?v=20261130-ipa-brand-tab">
+    <link rel="shortcut icon" href="{% static 'web/images/favicon-ipa.ico' %}?v=20261130-ipa-brand-tab">
+    <link rel="apple-touch-icon" href="{% static 'web/images/favicon-ipa.png' %}?v=20261130-ipa-brand-tab">
+    <link rel="stylesheet" href="{% static 'web/site.css' %}?v=20261130-calendar-events-1">
+    <link rel="stylesheet" href="{% static 'web/home-hero.css' %}?v=20261130-calendar-layout-centered-2">
+    <script>try{if(sessionStorage.getItem("ipaIntroSeen")){document.documentElement.classList.add("intro-seen")}else{sessionStorage.setItem("ipaIntroSeen","1")}}catch(e){}</script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="intro-splash" aria-hidden="true"><img src="{% static 'web/images/ipa-identidad.png' %}" alt=""></div>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="brand" href="{% url 'web:home' %}" aria-label="IPA Curicó en la Roca, inicio">
+                <img src="{% static 'web/images/ipa-identidad.png' %}" alt="Emblema de IPA Curicó en la Roca">
+                <span>{{ site_content.brand_name }} <small>{{ site_content.brand_tagline }}</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="{% url 'web:home' %}">{{ site_content.nav_home }}</a>
+                <a href="{% url 'web:nosotros' %}">{{ site_content.nav_church }}</a>
+                <a href="{% url 'web:kids' %}">{{ site_content.nav_kids }}</a>
+                <a href="{% url 'web:calendar_events' %}">Calendario de eventos</a>
+                <a href="{% url 'web:member_registration' %}">Ser miembro</a>
+                <a href="{% url 'web:home' %}#contacto">{{ site_content.nav_contact }}</a>
+                <a href="{% url 'web:prayer_request' %}">{{ site_content.nav_prayer }} <span aria-hidden="true">🔥</span></a>
+            </nav>
+            <div class="nav-actions">
+                <a class="nav-cta" href="{% url 'web:portal_login' %}">{{ site_content.login_button }}</a>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" onclick="const n=document.querySelector('.nav-links');const open=n.style.display==='flex';n.style.display=open?'none':'flex';n.style.flexDirection='column';n.style.position='absolute';n.style.top='68px';n.style.left='12px';n.style.right='12px';n.style.padding='20px';n.style.background='white';n.style.borderRadius='18px';this.setAttribute('aria-expanded',String(!open))">☰</button>
+        </div>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div><div class="footer-brand">{{ site_content.footer_brand }}</div><p>{{ site_content.footer_text }}</p></div>
+            <div class="footer-links"><a href="{% url 'web:home' %}#canciones">{{ site_content.worship_eyebrow }}</a><a href="{% url 'web:home' %}#ofrendar">{{ site_content.giving_eyebrow }}</a><a href="{% url 'web:home' %}#contacto">{{ site_content.nav_contact }}</a><a href="{% url 'web:member_registration' %}">Ser miembro</a><a class="footer-api-link" href="{% url 'api:root' %}">API REST ↗</a></div>
+            <p>{{ site_content.footer_copyright }}</p>
+        </div>
+    </footer>
+    {% if site_content.welcome_enabled %}
+    <dialog class="welcome-dialog" id="welcome-dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <button class="welcome-close" type="button" data-close-welcome aria-label="Cerrar bienvenida">×</button>
+        <div class="welcome-dialog-content">
+            <span class="welcome-kicker">{{ site_content.brand_name }} · {{ site_content.brand_tagline }}</span>
+            <h1 id="welcome-title">{{ site_content.welcome_title }}</h1>
+            <p class="welcome-greeting">{{ site_content.welcome_greeting }}</p>
+            <p class="welcome-message">{{ site_content.welcome_message|linebreaksbr }}</p>
+            <div class="welcome-visit">
+                <p><strong>Te esperamos en</strong><br>{{ site_content.welcome_address }}</p>
+                <p><strong>Nuestras reuniones</strong><br>{{ site_content.welcome_schedule|linebreaksbr }}</p>
+            </div>
+            <blockquote class="welcome-verse">
+                <p>«{{ site_content.welcome_verse }}»</p>
+                <cite>{{ site_content.welcome_verse_reference }}</cite>
+            </blockquote>
+            <div class="welcome-actions">
+                <button class="welcome-continue" type="button" data-close-welcome>Continuar al sitio</button>
+                <a class="welcome-instagram" data-close-welcome href="{{ site_content.instagram_url|default:'https://www.instagram.com/ipa_roca/' }}" target="_blank" rel="noopener noreferrer">Visítanos en Instagram ↗</a>
+            </div>
+        </div>
+    </dialog>
+    {% endif %}
+    <script>
+        (() => {
+            const dialog = document.getElementById("welcome-dialog");
+            if (!dialog) return;
+            const schedule = dialog.querySelector(".welcome-visit p:last-child");
+            if (schedule) {
+                const dayPattern = /\b(martes|miércoles|domingos?)\b/gi;
+                const nodes = [...schedule.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
+                nodes.forEach((node) => {
+                    if (!dayPattern.test(node.textContent)) { dayPattern.lastIndex = 0; return; }
+                    dayPattern.lastIndex = 0;
+                    const fragment = document.createDocumentFragment();
+                    let last = 0;
+                    for (const match of node.textContent.matchAll(dayPattern)) {
+                        fragment.append(document.createTextNode(node.textContent.slice(last, match.index)));
+                        const strong = document.createElement("strong");
+                        strong.textContent = match[0];
+                        fragment.append(strong);
+                        last = match.index + match[0].length;
+                    }
+                    fragment.append(document.createTextNode(node.textContent.slice(last)));
+                    node.replaceWith(fragment);
+                });
+            }
+            const key = "ipaWelcomeDismissed-compact-v2";
+            try {
+                if (window.localStorage.getItem(key)) return;
+            } catch (error) {}
+            if (typeof dialog.showModal === "function") dialog.showModal();
+            else dialog.setAttribute("open", "");
+            const dismiss = () => {
+                try { window.localStorage.setItem(key, "1"); } catch (error) {}
+                if (typeof dialog.close === "function") dialog.close();
+                else dialog.removeAttribute("open");
+            };
+            dialog.querySelectorAll("[data-close-welcome]").forEach((button) => button.addEventListener("click", dismiss));
+            dialog.addEventListener("cancel", (event) => { event.preventDefault(); dismiss(); });
+            dialog.addEventListener("click", (event) => { if (event.target === dialog) dismiss(); });
+        })();
+    </script>
+    <script>
+        (() => {
+            const sections = document.querySelectorAll("main > .hero, main > .verse-live, main > .section");
+            if (!sections.length) return;
+            document.documentElement.classList.add("motion-ready");
+            sections.forEach((section) => section.classList.add("reveal-on-scroll"));
+            if (!("IntersectionObserver" in window)) {
+                sections.forEach((section) => section.classList.add("is-visible"));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+            sections.forEach((section) => observer.observe(section));
+        })();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

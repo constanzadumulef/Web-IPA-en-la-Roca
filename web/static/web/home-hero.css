@@ -1,0 +1,1439 @@
+/* Portada: la foto entra desde la izquierda y se funde con un campo negro. */
+.hero { max-width: 1360px; margin: 24px auto 0; padding: 0 24px; }
+.hero-panel {
+  position: relative; display: flex; min-height: 660px; align-items: center; overflow: hidden;
+  padding: clamp(34px,5vw,72px); border: 1px solid #08090a; border-radius: 34px;
+  background: #08090a; box-shadow: 0 30px 74px rgba(12,10,9,.28);
+}
+.hero-photo { position: absolute; z-index: 0; inset: 0 auto 0 0; width: 76%; min-height: 100%; overflow: hidden; background: #08090a; }
+#inicio .hero-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center;
+  filter: grayscale(1) contrast(1.04) brightness(.66) blur(1px); transform: scale(1.03);
+  -webkit-mask-image: linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,.72) 78%,transparent 100%);
+  mask-image: linear-gradient(90deg,#000 0%,#000 55%,rgba(0,0,0,.72) 78%,transparent 100%);
+  transition: transform .8s ease,filter .4s ease;
+}
+#inicio .hero-panel:hover .hero-photo img { transform: scale(1.05); }
+#inicio .hero-photo:hover img { filter: grayscale(0) contrast(1.02) brightness(.78) blur(1px); }
+.hero-photo:after {
+  position: absolute; z-index: 1; inset: 0; content: "";
+  background: linear-gradient(90deg,#08090a 0%,rgba(8,9,10,.62) 5%,transparent 15%,transparent 38%,rgba(8,9,10,.45) 65%,#08090a 100%),linear-gradient(0deg,#08090a,transparent 24%,transparent 72%,#08090a);
+}
+.hero-photo-caption {
+  z-index: 2; right: auto; bottom: 25px; left: 30px; color: rgba(255,250,244,.88);
+  font: italic 16px/1.3 "Segoe Script","Brush Script MT",cursive; text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+.hero-copy {
+  position: relative; z-index: 3; display: block; width: min(48%,570px); max-width: 570px;
+  flex: 0 1 570px; align-self: center; margin: 0 clamp(2px,3vw,42px) 0 auto; padding: 28px 8px;
+  border: 0; border-radius: 0; background: transparent; color: #f7f3ee; text-align: left;
+  box-shadow: none; backdrop-filter: none; transform: translateX(76px);
+}
+.hero-copy:before { display: none; }
+.hero-identity { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; color: #f8f4ef; text-align: left; }
+.hero-identity img { width: 76px; height: 76px; flex: 0 0 76px; border: 1px solid rgba(223,195,162,.78); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px rgba(223,195,162,.08),0 10px 30px rgba(0,0,0,.28); }
+.hero-identity > span { color: #f8f4ef; font-size: clamp(42px,6vw,72px); font-weight: 850; letter-spacing: -.055em; line-height: .95; text-transform: uppercase; text-shadow: 0 3px 24px rgba(0,0,0,.3); }
+.hero-identity small { display: block; margin-top: 9px; color: #d8bd9d; font-size: 11px; font-weight: 750; letter-spacing: .2em; line-height: 1.4; }
+.hero-copy > .eyebrow { color: #d9b994; }
+.hero h1 { max-width: 540px; margin: 12px 0 14px; color: #fffaf4; font-size: clamp(38px,4.2vw,56px); line-height: 1.04; text-shadow: 0 3px 24px rgba(0,0,0,.3); }
+.hero p { max-width: 500px; margin: 0 0 22px; color: rgba(255,250,244,.86); font-size: 16px; line-height: 1.7; }
+.hero-copy .button { min-height: 50px; padding: 13px 24px; background: linear-gradient(135deg,#e5cfb5,#c7a987); color: #17120f; box-shadow: 0 10px 26px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.62); }
+.hero-copy .button:hover { background: #f0dfcb; color: #100d0b; }
+.hero-note { margin-top: 20px; color: #dbc5aa; font: italic 18px/1.45 "Segoe Script","Brush Script MT",cursive; }
+
+/* Apariencia administrable desde el panel */
+.site-header { background: var(--header-bg); }
+.hero-panel { background-color: var(--hero-bg); }
+.hero-copy .button { background: var(--coffee-light); }
+.hero-copy .button:hover { background: var(--coffee); }
+#momentos { background: var(--section-bg); }
+#kids .kids-panel { background: var(--section-bg); }
+.card { background: var(--card-bg); }
+@media (max-width: 850px) {
+  .hero-panel { min-height: 590px; }
+  .hero-photo { width: 76%; }
+  .hero-copy { width: 52%; flex-basis: 52%; margin-right: 0; }
+  .hero-identity { gap: 12px; }
+  .hero-identity img { width: 62px; height: 62px; flex-basis: 62px; }
+  .hero-identity > span { font-size: clamp(38px,6vw,54px); }
+}
+@media (max-width: 650px) {
+  .hero { margin-top: 14px; padding: 0 13px; }
+  .hero-panel { min-height: 760px; align-items: flex-end; padding: 0 22px 29px; border-radius: 27px; }
+  .hero-photo { inset: 0 0 auto; width: 100%; height: 62%; }
+  #inicio .hero-photo img {
+    object-position: left 39%;
+    -webkit-mask-image: linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.72) 80%,transparent 100%);
+    mask-image: linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.72) 80%,transparent 100%);
+  }
+  .hero-photo:after { background: linear-gradient(90deg,#08090a 0%,rgba(8,9,10,.55) 5%,transparent 16%),linear-gradient(180deg,transparent 45%,rgba(8,9,10,.38) 70%,#08090a 100%); }
+  .hero-photo-caption { display: none; }
+  .hero-copy { width: 100%; max-width: none; flex: 0 1 auto; margin: 0; padding: 0; text-align: left; transform: translateX(18px); }
+  .hero-identity { gap: 12px; margin-bottom: 20px; }
+  .hero-identity img { width: 57px; height: 57px; flex-basis: 57px; }
+  .hero-identity > span { font-size: 48px; }
+  .hero-identity small { margin-top: 7px; font-size: 9px; }
+  .hero h1 { margin: 9px 0 12px; font-size: clamp(34px,8.9vw,46px); }
+  .hero p { font-size: 14px; }
+  .hero-note { margin-top: 14px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img { transition: none; }
+}
+
+/* Fondo cappuccino en portada y textos oscuros sobre el panel claro */
+#inicio .hero-panel { border-color: rgba(170,116,68,.28); }
+#inicio .hero-copy,
+#inicio .hero-copy .hero-identity,
+#inicio .hero-copy .hero-identity > span,
+#inicio .hero-copy h1 { color: #30251e; text-shadow: none; }
+#inicio .hero-copy .hero-identity small,
+#inicio .hero-copy > .eyebrow,
+#inicio .hero-note { color: #704214; }
+#inicio .hero-copy p { color: #4c3b2c; }
+#inicio .hero-copy .button { background: #704214; color: #fff; }
+#inicio .hero-copy .button:hover { background: #5b3510; color: #fff; }
+#inicio .hero-photo:after {
+  background: linear-gradient(90deg,rgba(8,9,10,.18) 0%,rgba(8,9,10,.08) 44%,rgba(232,212,192,.1) 72%,var(--hero-bg) 100%),
+    linear-gradient(0deg,rgba(8,9,10,.18),transparent 24%,transparent 72%,rgba(8,9,10,.05));
+}
+
+/* Integrar la portada con el fondo de la página: sin marco marcado y con sombra difusa. */
+#inicio .hero-panel {
+  border: 0;
+  box-shadow: 0 18px 58px rgba(75, 48, 27, .12), 0 0 34px rgba(170, 116, 68, .10);
+}
+
+/* El fondo de comunidad retoma el cappuccino elegido, con texto oscuro legible. */
+#momentos {
+  background: var(--section-bg);
+}
+#momentos .section-heading .eyebrow,
+#momentos .section-heading h2 { color: #392719 !important; }
+#momentos .section-heading p { color: #4c3b2c !important; }
+#momentos .santa-cena-card > img { object-position: center 48%; }
+#momentos .worship-event-card > img { object-position: center 12%; }
+
+/* Tarjetas compactas y equilibradas, con las filas centradas. */
+#momentos .moment-cards {
+  display: flex;
+  width: min(100%, 1040px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+#momentos .moment-card { flex: 0 1 320px; width: 320px; max-width: calc(33.333% - 12px); }
+#momentos .moment-card img { height: 158px; }
+#momentos .moment-copy { padding: 16px; }
+#momentos .moment-copy h3 { font-size: 16px; }
+#momentos .moment-copy p { font-size: 12px; line-height: 1.5; }
+#momentos .teaching-moment-card > img { height: 190px; object-fit: contain; object-position: center; background: rgba(211,208,204,.72); }
+#momentos.section { padding-block: 52px; background: rgba(179,166,154,.20); }
+#momentos .section-heading { margin-bottom: 26px; }
+#momentos .section-heading h2 { font-size: clamp(32px, 4vw, 46px); }
+@media (max-width: 1050px) {
+  #momentos .moment-cards { width: min(100%, 720px); }
+  #momentos .moment-card { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); }
+}
+@media (max-width: 560px) {
+  #momentos .moment-cards { width: min(100%, 420px); }
+  #momentos .moment-card { flex-basis: 100%; max-width: 100%; }
+  #momentos .moment-card img { height: 205px; }
+}
+
+/* Portada integrada al fondo: tono de la muestra, dos pasos más profundo y bordes suaves. */
+#inicio .hero { max-width: 1480px; margin-top: 12px; padding-inline: 16px; }
+#inicio .hero-panel {
+  min-height: 590px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#inicio .hero-photo { background: transparent; overflow: visible; }
+#inicio .hero-photo img {
+  -webkit-mask-image: radial-gradient(ellipse 78% 86% at 32% 50%, #000 54%, rgba(0,0,0,.82) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 86% at 32% 50%, #000 54%, rgba(0,0,0,.82) 74%, transparent 100%);
+}
+#inicio .hero-photo:after {
+  background: linear-gradient(90deg, transparent 0%, rgba(195,182,170,.06) 44%, rgba(195,182,170,.58) 82%, transparent 100%),
+    linear-gradient(180deg, rgba(195,182,170,.10), transparent 18%, transparent 82%, rgba(195,182,170,.12));
+  pointer-events: none;
+}
+#inicio .hero-copy:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% -24%;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: radial-gradient(ellipse at center, rgba(195,182,170,.93) 0%, rgba(195,182,170,.78) 62%, rgba(195,182,170,0) 100%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  #inicio .hero-panel { min-height: 0; overflow: visible; }
+  #inicio .hero-photo { overflow: hidden; }
+  #inicio .hero-copy:before { inset: -8% -10%; }
+}
+
+/* Presentación de la visión con retrato de bordes difuminados y gris cálido. */
+.vision-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 70px);
+  width: min(1320px, calc(100% - 48px));
+  min-height: 480px;
+  margin: 12px auto 24px;
+  padding: clamp(34px, 5vw, 70px) clamp(20px, 4vw, 56px);
+  color: #30251e;
+}
+.vision-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 50%, rgba(211,208,204,.78) 0%, rgba(211,208,204,.58) 55%, rgba(211,208,204,0) 100%);
+  filter: blur(22px);
+}
+.vision-portrait { display: grid; grid-column: 2; grid-row: 1; place-items: center; min-width: 0; }
+.vision-portrait img {
+  display: block;
+  width: min(100%, 410px);
+  max-height: 430px;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at center, #000 55%, rgba(0,0,0,.8) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at center, #000 55%, rgba(0,0,0,.8) 72%, transparent 100%);
+  filter: drop-shadow(0 18px 24px rgba(58,48,40,.14));
+}
+.vision-copy { grid-column: 1; grid-row: 1; max-width: 760px; }
+.vision-copy > .eyebrow { color: #704214; }
+.vision-copy h1 { margin: 8px 0 10px; color: #30251e; font: 650 clamp(42px, 5vw, 58px)/1.08 "Segoe UI", Arial, sans-serif; }
+.vision-copy h2 { margin: 0 0 18px; color: #5b4838; font: 550 clamp(21px, 2.4vw, 28px)/1.3 "Bodoni MT", Didot, Georgia, serif; }
+.vision-copy h2 span { display: block; margin-top: 3px; font: 500 .72em/1.4 "Segoe UI", Arial, sans-serif; }
+.vision-copy p { margin: 0; color: #4c4036; font-size: 16px; line-height: 1.8; }
+.story-cards { max-width: 900px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-card { border-color: rgba(92,82,72,.16); background: rgba(224,221,217,.8); color: #30251e; }
+.story-card h3 { color: #392719; }
+.story-card p, .story-card li { color: #51473f; }
+.story-card .symbol { color: #806247; }
+.history-band { background: #D3D0CC; color: #30251e; }
+.history-band h2 { color: #30251e; }
+.history-band .timeline-item h3 { color: #392719; }
+@media (max-width: 850px) {
+  .vision-hero { grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); gap: 24px; min-height: 0; }
+  .vision-portrait img { max-height: 360px; }
+}
+@media (max-width: 650px) {
+  .vision-hero { grid-template-columns: 1fr; width: min(100% - 28px, 520px); gap: 12px; padding: 28px 16px 36px; text-align: center; }
+  .vision-copy { grid-column: 1; grid-row: 1; }
+  .vision-portrait { grid-column: 1; grid-row: 2; }
+  .vision-portrait img { width: min(78%, 310px); max-height: 340px; }
+  .vision-copy p { text-align: left; font-size: 15px; }
+  .story-cards { grid-template-columns: 1fr; }
+}
+
+/* Menos paneles anidados en la cita y la transmisión; más aire y menor escala. */
+#transmision.verse-live { max-width: 1080px; margin-top: 14px; padding: 14px 18px; gap: 26px; }
+#transmision .verse-copy { padding: 10px 6px; }
+#transmision .verse-copy .verse-word { font-size: clamp(42px, 5vw, 64px); }
+#transmision .verse-copy .verse-caption { margin-top: 12px; }
+#transmision .live-card {
+  min-height: 0;
+  padding: 8px 0;
+  gap: 20px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+#transmision .live-content h2 { color: #392f27 !important; font-size: clamp(21px, 2vw, 26px); }
+#transmision .live-content p,
+#transmision .live-hint,
+#transmision .live-label { color: #5a4c40 !important; }
+#transmision .live-visual {
+  min-height: 125px;
+  gap: 9px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #5a4c40 !important;
+}
+#transmision .play-mark { width: 44px; height: 44px; color: #704214 !important; }
+#transmision .live-player { border-radius: 0; background: transparent; }
+@media (max-width: 800px) {
+  #transmision.verse-live { padding: 16px 20px; }
+  #transmision .live-card { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 650px) {
+  #transmision .live-card { grid-template-columns: 1fr; }
+}
+
+/* La alabanza continúa sobre el mismo fondo general de la página. */
+#canciones {
+  background: transparent !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+}
+
+/* Oración continúa con el fondo común, sin un bloque oscuro ni otra tarjeta. */
+#contacto {
+  padding-block: 38px;
+  background: transparent !important;
+  background-image: none !important;
+}
+#contacto .prayer-panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  color: #30251e !important;
+}
+#contacto .prayer-panel h2 { color: #30251e !important; font-size: clamp(28px, 3.4vw, 38px); }
+#contacto .prayer-panel p { color: #51473f !important; }
+#contacto .prayer-panel .eyebrow { color: #704214 !important; }
+
+/* Centrar la presentación y distinguir claramente a los pastores bajo su fotografía. */
+.vision-hero {
+  width: min(1180px, calc(100% - 40px));
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  gap: clamp(28px, 4vw, 58px);
+  min-height: 0;
+  margin: 12px auto 28px;
+  padding: 38px clamp(18px, 3vw, 36px);
+}
+.vision-copy { max-width: 650px; }
+.vision-portrait { gap: 10px; }
+.vision-portrait img { width: min(100%, 380px); max-height: 400px; }
+.pastors-caption { margin: 0; color: #5b4838; font-size: 14px; font-weight: 650; text-align: center; }
+.vision-review-note { display: block; margin-top: 13px; color: #77685b; font-size: 12px; line-height: 1.5; }
+
+/* Contenido institucional presentado como lectura continua, sin bloques de tarjetas. */
+.church-content-section { padding: 42px 22px; background: transparent !important; }
+.church-content-inner { width: min(900px, 100%); margin: 0 auto; }
+.church-content-inner > .eyebrow { color: #806247; }
+.church-content-inner > h2 { margin: 7px 0 18px; color: #30251e; font: 500 clamp(28px, 3.6vw, 38px)/1.2 "Bodoni MT", Didot, Georgia, serif; }
+.church-content-inner > p { color: #51473f; font-size: 15px; line-height: 1.8; }
+.church-story-section p { margin: 0 0 14px; }
+.vision-pillars-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.vision-pillars-list article { padding: 17px 0 14px; border-bottom: 1px solid rgba(92,82,72,.18); }
+.vision-pillars-list h3 { margin: 0 0 6px; color: #392719; font-size: 17px; }
+.vision-pillars-list p { margin: 0 0 6px; color: #51473f; font-size: 14px; line-height: 1.65; }
+.vision-pillars-list small { color: #806247; font-size: 12px; font-weight: 650; }
+.scripture-section blockquote { margin: 20px 0 8px; padding: 2px 0 2px 20px; border-left: 3px solid #aa7444; color: #392719; font: italic 21px/1.65 Georgia, serif; }
+.scripture-section .scripture-reference { margin: 0 0 15px; color: #806247; font-size: 13px; font-weight: 750; letter-spacing: .06em; }
+.disciple-profile-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 34px; margin: 18px 0 0; padding: 0; list-style: none; }
+.disciple-profile-list li { position: relative; padding: 0 0 0 20px; color: #51473f; font-size: 14px; line-height: 1.65; }
+.disciple-profile-list li::before { content: "•"; position: absolute; left: 2px; color: #aa7444; font-size: 20px; line-height: 1.2; }
+.mission-values-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.mission-values-grid article { padding: 12px 0; border-top: 1px solid rgba(92,82,72,.18); }
+.mission-values-grid p, .mission-values-grid li { color: #51473f; font-size: 14px; line-height: 1.7; }
+.mission-values-grid p { margin: 8px 0 0; }
+.mission-values-grid ul { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+.history-band { background: transparent !important; color: #30251e; }
+.history-band h2 { color: #30251e; }
+@media (max-width: 760px) {
+  .vision-hero { width: min(100% - 28px, 560px); grid-template-columns: 1fr; gap: 18px; padding: 28px 14px; }
+  .vision-copy { grid-column: 1; grid-row: 1; }
+  .vision-portrait { grid-column: 1; grid-row: 2; }
+  .vision-portrait img { width: min(82%, 340px); max-height: 360px; }
+  .vision-copy p { text-align: left; }
+  .vision-pillars-list, .disciple-profile-list, .mission-values-grid { grid-template-columns: 1fr; }
+  .church-content-section { padding: 32px 20px; }
+  .scripture-section blockquote { font-size: 18px; }
+}
+
+/* Portada horizontal, más baja y con el difuminado en los cuatro bordes. */
+#inicio .hero { max-width: 1480px; margin-top: 8px; padding-inline: 16px; }
+#inicio .hero-panel { min-height: 430px; padding: 20px clamp(20px, 3vw, 42px); }
+#inicio .hero-photo { width: 100%; }
+#inicio .hero-photo img {
+  object-position: center 48%;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 35% 50%, #000 45%, rgba(0,0,0,.74) 67%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 35% 50%, #000 45%, rgba(0,0,0,.74) 67%, transparent 100%);
+}
+#inicio .hero-photo:after {
+  background: linear-gradient(90deg, transparent 0%, rgba(195,182,170,.04) 42%, rgba(195,182,170,.58) 80%, transparent 100%),
+    linear-gradient(180deg, rgba(195,182,170,.12), transparent 22%, transparent 78%, rgba(195,182,170,.18));
+}
+#inicio .hero-copy { width: min(48%, 530px); flex-basis: 530px; transform: translateX(34px); }
+#inicio .hero-identity { gap: 12px; margin-bottom: 18px; }
+#inicio .hero-identity img { width: 62px; height: 62px; flex-basis: 62px; }
+#inicio .hero-identity > span { font-size: clamp(38px, 5vw, 60px); }
+#inicio .hero h1 { max-width: 500px; font-size: clamp(34px, 3.7vw, 48px); }
+#inicio .hero p { font-size: 15px; }
+#inicio .hero-note { margin-top: 14px; font-size: 16px; }
+#inicio .hero-photo-caption { display: none; }
+@media (max-width: 650px) {
+  #inicio .hero-panel { min-height: 560px; padding: 0 20px 26px; }
+  #inicio .hero-photo { width: 100%; height: 54%; }
+  #inicio .hero-photo img {
+    object-position: center 36%;
+    -webkit-mask-image: radial-gradient(ellipse 92% 74% at 50% 36%, #000 42%, rgba(0,0,0,.72) 66%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 74% at 50% 36%, #000 42%, rgba(0,0,0,.72) 66%, transparent 100%);
+  }
+  #inicio .hero-copy { width: 100%; flex-basis: auto; transform: none; }
+}
+
+/* La cita y la transmisión quedan centradas, con aire y sin palabras superpuestas. */
+#transmision.verse-live { max-width: 1000px; margin: 18px auto 0; padding: 18px 22px; gap: clamp(28px, 5vw, 58px); }
+#transmision .verse-copy { text-align: center; padding: 8px 6px; }
+#transmision .verse-copy .verse-top { font-size: clamp(19px, 2.4vw, 26px); letter-spacing: .18em; }
+#transmision .verse-copy .verse-type { display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.05; }
+#transmision .verse-copy .verse-word { margin: 0; font-size: clamp(40px, 4.8vw, 58px); letter-spacing: .08em; }
+#transmision .verse-copy .verse-script { position: static; transform: none; margin-top: 0; color: #8a6c50; font-size: clamp(19px, 2.4vw, 27px); line-height: 1.2; }
+#transmision .verse-copy .verse-caption { margin: 10px 0 0; font-size: 11px; }
+#transmision .live-card { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
+#transmision .live-content { width: 100%; text-align: center; }
+#transmision .live-content h2 { margin-top: 8px; }
+#transmision .live-content p { margin-bottom: 8px; }
+#transmision .live-visual { min-height: 76px; gap: 4px; }
+#transmision .play-mark { width: 38px; height: 38px; }
+@media (max-width: 800px) {
+  #transmision.verse-live { gap: 16px; }
+}
+
+/* Más aire y escala moderada para que la portada no se corte con la sección siguiente. */
+#inicio .hero { margin-bottom: 38px; }
+#inicio .hero-photo img {
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 38% 50%, #000 36%, rgba(0,0,0,.92) 56%, rgba(0,0,0,.58) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 38% 50%, #000 36%, rgba(0,0,0,.92) 56%, rgba(0,0,0,.58) 78%, transparent 100%);
+}
+#inicio .hero-photo { overflow: hidden; }
+#inicio .hero-photo:after {
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(248,246,242,.92) 0%, rgba(248,246,242,.56) 7%, rgba(248,246,242,.14) 18%, transparent 30%, transparent 65%, rgba(248,246,242,.2) 78%, rgba(248,246,242,.65) 91%, #f8f6f2 100%),
+    linear-gradient(90deg, rgba(248,246,242,.7) 0%, rgba(248,246,242,.2) 7%, transparent 17%, transparent 45%, rgba(195,182,170,.28) 62%, rgba(195,182,170,.82) 84%, #f8f6f2 100%);
+}
+#inicio .hero { margin-bottom: 84px; }
+#transmision.verse-live { margin-top: 78px; margin-bottom: 42px; }
+
+/* Kids: una composición más compacta y liviana, sin una tarjeta dentro de otra. */
+#kids.section { padding-block: 44px; }
+#kids .kids-panel {
+  max-width: 1000px;
+  min-height: 0;
+  gap: clamp(22px, 3vw, 34px);
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid rgba(92,76,61,.12) !important;
+  border-radius: 24px;
+  background: rgba(248,246,242,.54) !important;
+  color: #4c3b2c !important;
+  box-shadow: 0 12px 32px rgba(54,39,26,.06) !important;
+  backdrop-filter: blur(8px);
+}
+#kids .kids-panel h2 { max-width: 460px; font-size: clamp(30px, 3.2vw, 39px); }
+#kids .kids-panel p { max-width: 470px; font-size: 14px; line-height: 1.7; }
+#kids .kids-panel .button { margin-top: 18px; }
+#kids .kids-art {
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 16px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#kids .kids-art img {
+  width: auto;
+  height: min(340px, 30vw);
+  max-height: 340px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(54,39,26,.12);
+}
+
+/* Agenda: paneles más estrechos y eventos con menos altura. */
+#agenda.section { padding-block: 50px; }
+#agenda .section-inner { max-width: 1020px; }
+#agenda .section-heading { margin-bottom: 26px; }
+#agenda .section-heading h2 { font-size: clamp(30px, 3.4vw, 40px); }
+#agenda .agenda-layout { grid-template-columns: minmax(280px,.86fr) minmax(320px,1.14fr); gap: 16px; }
+#agenda .calendar-panel, #agenda .agenda-list-panel {
+  padding: clamp(17px, 2vw, 22px);
+  border: 1px solid rgba(92,76,61,.11);
+  border-radius: 20px;
+  background: rgba(248,246,242,.55);
+  box-shadow: 0 10px 28px rgba(54,39,26,.045);
+  backdrop-filter: blur(8px);
+}
+#agenda .calendar-toolbar { margin-bottom: 15px; }
+#agenda .calendar-weekdays, #agenda .calendar-grid { gap: 4px; }
+#agenda .calendar-day, #agenda .calendar-blank { min-height: 36px; }
+#agenda .calendar-legend { margin-top: 12px; }
+#agenda .agenda-list-heading { margin-bottom: 10px; }
+#agenda .agenda-list-heading h3 { font-size: 23px; }
+#agenda .agenda-event-list { gap: 7px; max-height: 350px; }
+#agenda .agenda-event-item {
+  padding: 9px;
+  border-color: rgba(92,76,61,.09);
+  border-radius: 13px;
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 4px 12px rgba(54,39,26,.035);
+  backdrop-filter: blur(5px);
+}
+#agenda .agenda-event-select { gap: 10px; }
+#agenda .agenda-event-date { width: 44px; height: 48px; flex-basis: 44px; border-radius: 10px; }
+#agenda .agenda-event-date span { font-size: 20px; }
+#agenda .agenda-event-copy strong { font-size: 13px; }
+#agenda .agenda-event-copy small, #agenda .agenda-event-copy > span { font-size: 11px; }
+#agenda .agenda-event-link { margin-left: 54px; }
+
+@media (max-width: 760px) {
+  #inicio .hero { margin-bottom: 56px; }
+  #inicio .hero-photo img {
+    -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 44%, #000 34%, rgba(0,0,0,.9) 56%, rgba(0,0,0,.5) 78%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 82% at 50% 44%, #000 34%, rgba(0,0,0,.9) 56%, rgba(0,0,0,.5) 78%, transparent 100%);
+  }
+  #inicio .hero-photo:after {
+    background: linear-gradient(180deg, rgba(248,246,242,.9), rgba(248,246,242,.22) 14%, transparent 29%, transparent 61%, rgba(248,246,242,.35) 77%, #f8f6f2 100%), linear-gradient(90deg, rgba(248,246,242,.6), transparent 15%, transparent 82%, rgba(248,246,242,.75));
+  }
+  #transmision.verse-live { margin-top: 52px; margin-bottom: 30px; }
+  #kids.section, #agenda.section { padding-block: 34px; }
+  #kids .kids-panel { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
+  #kids .kids-art img { height: min(320px, 78vw); max-height: 320px; }
+  #agenda .agenda-layout { grid-template-columns: 1fr; }
+}
+
+/* En la página de iglesia, historia y trayectoria se leen como un relato continuo. */
+.vision-hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(28px, 4vw, 54px);
+  width: min(1160px, calc(100% - 48px));
+  min-height: 0;
+  padding-inline: clamp(20px, 3vw, 38px);
+}
+.vision-portrait { transform: translateX(-24px); }
+.vision-portrait img { width: min(100%, 370px); max-height: 390px; }
+.church-story-section { padding-bottom: 20px; }
+.history-band {
+  margin-top: 0;
+  padding-top: 10px;
+  padding-bottom: 38px;
+  background: transparent !important;
+}
+.history-band .church-content-inner > h2 { margin-bottom: 16px; }
+.history-band .timeline { margin-left: 0; }
+.vision-pillars-list, .disciple-profile-list, .mission-values-grid { background: transparent; }
+@media (max-width: 850px) {
+  .vision-hero { grid-template-columns: minmax(0,1fr) minmax(0,.95fr); gap: 22px; }
+  .vision-portrait { transform: translateX(-10px); }
+}
+@media (max-width: 650px) {
+  .vision-hero { width: min(100% - 28px,560px); grid-template-columns: 1fr; gap: 18px; }
+  .vision-portrait { transform: none; }
+}
+
+/* Menos bloques repetidos: mantenemos fotografías, títulos, descripciones y enlaces. */
+#momentos .moment-cards { gap: 22px 26px; }
+#momentos .moment-card {
+  overflow: visible;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  transform: none;
+}
+#momentos .moment-card:hover { transform: none; box-shadow: none !important; }
+#momentos .moment-card img {
+  height: 154px;
+  border-radius: 13px;
+  box-shadow: 0 6px 18px rgba(54,39,26,.10);
+}
+#momentos .moment-copy { padding: 12px 2px 4px; }
+#momentos .moment-copy h3 { margin: 5px 0; font-size: 15px; }
+#momentos .moment-copy p { font-size: 12px; line-height: 1.55; }
+
+#canciones .cards,
+#biblias .bible-resource-cards {
+  display: grid;
+  width: min(100%, 760px);
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+#canciones .list-card,
+#canciones .instagram-card,
+#biblias .bible-download-card {
+  min-height: 0;
+  padding: 12px 4px;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(92,76,61,.16) !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+#canciones .list-card { justify-content: flex-start; }
+#canciones .list-card > span:nth-child(2) { flex: 1; }
+#canciones .list-card h3,
+#biblias .bible-download-card h3 { margin: 0 0 3px; color: #392719 !important; font-size: 15px; }
+#canciones .list-card p,
+#biblias .bible-download-card p { color: #5f5144 !important; font-size: 12px; }
+#canciones .round-icon {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  background: rgba(170,116,68,.12);
+  color: #704214;
+}
+#canciones .arrow { margin-left: auto; color: #704214; }
+#canciones .instagram-card { flex-direction: row; align-items: center; gap: 14px; }
+#canciones .instagram-card .instagram-thumb { width: 78px; height: 54px; flex: 0 0 78px; border-radius: 8px; object-fit: cover; }
+#canciones .instagram-strip {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #392719;
+  font-size: 14px;
+}
+#biblias .bible-download-card { gap: 14px; }
+#biblias .bible-card-copy strong { margin-top: 5px; color: #704214 !important; font-size: 12px; }
+#biblias .bible-resources-note { max-width: 760px; margin-inline: auto; text-align: left; }
+
+@media (max-width: 560px) {
+  #momentos .moment-card img { height: 190px; }
+  #canciones .instagram-card .instagram-thumb { width: 64px; height: 48px; flex-basis: 64px; }
+}
+
+/* Quitar las superficies de tarjeta sin quitar la información ni las funciones. */
+#kids .kids-panel {
+  padding: clamp(22px, 3vw, 34px) 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+#kids .kids-art img { box-shadow: none; }
+#agenda .calendar-panel, #agenda .agenda-list-panel {
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#agenda .agenda-event-list { gap: 0; }
+#agenda .agenda-event-item {
+  padding: 10px 3px;
+  border: 0;
+  border-bottom: 1px solid rgba(92,76,61,.15);
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#agenda .agenda-event-item:hover { transform: none; border-color: rgba(92,76,61,.15); }
+@media (max-width: 650px) {
+  #inicio .hero-panel { min-height: 540px; }
+}
+
+/* El azul rey suavizado aporta contraste como acento, sin reemplazar el cappuccino. */
+:root { --royal-blue: #3d68ad; --royal-blue-hover: #31558f; }
+.nav-cta, .button, .prayer-form .button, .membership-form .button {
+  background: var(--royal-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(39,76,132,.16);
+}
+.nav-cta:hover, .button:hover, .prayer-form .button:hover, .membership-form .button:hover {
+  background: var(--royal-blue-hover) !important;
+  color: #fff !important;
+}
+.nav-links a[href*="membresia"] { color: var(--royal-blue-hover); font-weight: 700; }
+.membership-inline-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  width: fit-content;
+  margin-top: 16px;
+  color: #5f5144;
+  font-size: 13px;
+}
+.membership-inline-link strong { color: var(--royal-blue-hover); }
+.membership-inline-link:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.membership-page { min-height: 70vh; padding-top: 48px; }
+.membership-inner { max-width: 800px; }
+.membership-inner > .eyebrow { display: block; margin-top: 28px; color: #806247; }
+.membership-inner h1 { margin: 8px 0 12px; color: #30251e; font: 500 clamp(34px,4.6vw,48px)/1.12 "Bodoni MT",Didot,Georgia,serif; }
+.membership-intro { max-width: 700px; margin: 0; color: #51473f; line-height: 1.75; }
+.membership-note { margin: 13px 0 26px; color: #77685b; font-size: 13px; }
+.membership-form { padding: 20px 0 0; border-top: 1px solid rgba(92,76,61,.18); }
+.membership-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 22px; }
+.membership-form .prayer-field label { color: #392719; }
+.membership-form input, .membership-form textarea {
+  border: 1px solid rgba(92,76,61,.24);
+  border-radius: 10px;
+  background: rgba(255,255,255,.56);
+  color: #30251e;
+}
+.membership-form input:focus, .membership-form textarea:focus { border-color: var(--royal-blue); outline: 3px solid rgba(61,104,173,.14); }
+.membership-message-field { grid-column: 1 / -1; }
+.membership-consent { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 20px; color: #51473f; font-size: 13px; line-height: 1.5; }
+.membership-consent input { width: 17px; height: 17px; flex: 0 0 17px; margin: 2px 0 0; accent-color: var(--royal-blue); }
+.membership-consent label { cursor: pointer; }
+.membership-success { margin-top: 26px; padding: 20px 0; border-top: 1px solid rgba(92,76,61,.18); color: #51473f; }
+.membership-success h2 { color: #392719; font: 500 28px/1.2 "Bodoni MT",Didot,Georgia,serif; }
+.membership-success .text-link { color: var(--royal-blue-hover); font-weight: 700; }
+@media (max-width: 620px) {
+  .membership-page { padding-top: 32px; }
+  .membership-fields { grid-template-columns: 1fr; gap: 12px; }
+  .membership-message-field { grid-column: auto; }
+}
+
+/* Encabezado de ancho completo: marca a la izquierda, enlaces hacia la derecha y acciones al borde. */
+.nav-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: clamp(18px, 2.4vw, 42px);
+  gap: clamp(14px, 1.8vw, 28px);
+}
+.nav-links {
+  margin-left: auto;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.35vw, 23px);
+}
+.nav-actions { margin-left: clamp(6px, .8vw, 14px); }
+@media (max-width: 980px) {
+  .brand { order: 1; }
+  .menu-toggle { order: 2; }
+  .nav-actions { order: 3; }
+  .nav-links { display: none; }
+  .nav-actions { margin-left: auto; }
+  .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 650px) {
+  .nav-wrap { padding-inline: 12px; }
+}
+
+/* Agenda: usar mejor el ancho y separar claramente calendario y actividades. */
+#agenda .section-inner {
+  width: 100%;
+  max-width: 1500px;
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+#agenda .agenda-layout {
+  grid-template-columns: minmax(340px, .9fr) minmax(440px, 1.1fr);
+  gap: clamp(36px, 5vw, 76px);
+}
+#agenda .calendar-panel {
+  padding-right: clamp(20px, 3vw, 44px);
+  border-right: 1px solid rgba(61,104,173,.24) !important;
+}
+#agenda .agenda-list-panel { padding-left: clamp(8px, 1.2vw, 18px); }
+#agenda .section-heading .eyebrow,
+#agenda .agenda-list-heading .eyebrow { color: var(--royal-blue) !important; }
+#agenda .calendar-month-button {
+  border-color: rgba(61,104,173,.3);
+  color: var(--royal-blue-hover);
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+#agenda .calendar-month-button:hover:not(:disabled),
+#agenda .calendar-month-button:focus-visible {
+  transform: translateY(-2px);
+  background: var(--royal-blue);
+  color: white;
+}
+#agenda .calendar-day { transition: transform .16s ease, background .16s ease, color .16s ease; }
+#agenda .calendar-day:hover:not(.is-selected) { transform: scale(1.08); background: rgba(61,104,173,.1); }
+#agenda .calendar-day.is-selected { background: var(--royal-blue); color: white; }
+#agenda .calendar-day.is-today { box-shadow: inset 0 0 0 1px var(--royal-blue); }
+#agenda .calendar-day.has-events::after,
+#agenda .calendar-legend span { background: var(--royal-blue); }
+#agenda .agenda-event-item {
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+#agenda .agenda-event-item:hover {
+  transform: translateX(5px);
+  border-color: rgba(61,104,173,.34);
+  background: rgba(61,104,173,.045) !important;
+}
+#agenda .agenda-event-date { background: rgba(61,104,173,.09); }
+#agenda .agenda-event-date small { color: var(--royal-blue-hover); }
+
+/* Música y redes: filas contenidas, transparentes, con borde y entrada discreta. */
+#canciones .cards { gap: 12px; }
+#canciones .list-card,
+#canciones .instagram-card {
+  min-height: 74px;
+  padding: 12px 16px;
+  border: 1px solid rgba(61,104,173,.32) !important;
+  border-radius: 12px;
+  background: transparent !important;
+  animation: song-row-enter .55s both;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+#canciones .list-card:nth-child(1) { animation-delay: .04s; }
+#canciones .list-card:nth-child(2) { animation-delay: .13s; }
+#canciones .instagram-card { animation-delay: .22s; }
+#canciones .list-card:hover,
+#canciones .instagram-card:hover {
+  transform: translateX(7px);
+  border-color: var(--royal-blue) !important;
+  background: rgba(61,104,173,.035) !important;
+}
+#canciones .round-icon { background: rgba(61,104,173,.1); color: var(--royal-blue-hover); }
+#canciones .arrow { color: var(--royal-blue); }
+#canciones .instagram-strip { color: var(--royal-blue-hover); }
+@keyframes song-row-enter {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 900px) {
+  #agenda .agenda-layout { grid-template-columns: 1fr; gap: 28px; }
+  #agenda .calendar-panel { padding-right: 4px; border-right: 0 !important; border-bottom: 1px solid rgba(61,104,173,.24) !important; padding-bottom: 24px; }
+  #agenda .agenda-list-panel { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #agenda .calendar-month-button, #agenda .calendar-day, #agenda .agenda-event-item,
+  #canciones .list-card, #canciones .instagram-card { animation: none !important; transition: none !important; transform: none !important; }
+}
+
+/* Lectura bíblica como lista breve, sin un bloque de tarjeta ancho. */
+#biblias.section {
+  padding-block: clamp(42px, 5vw, 68px);
+  background: transparent !important;
+}
+#biblias .section-inner { max-width: 1050px; }
+#biblias .section-heading { margin-bottom: 22px; }
+#biblias .bible-resource-cards {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  gap: 0;
+}
+#biblias .bible-download-card {
+  min-height: 0;
+  padding: 14px 6px;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(61,104,173,.2) !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: padding-left .2s ease, border-color .2s ease;
+}
+#biblias .bible-download-card:hover {
+  padding-left: 12px;
+  border-color: rgba(61,104,173,.5) !important;
+  transform: none !important;
+}
+#biblias .bible-download-card .round-icon {
+  background: rgba(61,104,173,.1);
+  color: var(--royal-blue-hover);
+}
+#biblias .bible-card-copy strong { color: var(--royal-blue-hover) !important; }
+#biblias .bible-resources-note {
+  width: min(100%, 820px);
+  margin: 12px auto 0;
+  font-size: 12px;
+}
+
+/* Cantamos juntos: un solo rectángulo horizontal para las tres opciones. */
+#canciones .cards {
+  position: relative;
+  width: min(100%, 960px);
+  margin-inline: auto;
+  padding: 8px 22px;
+  gap: 0;
+  border: 1px solid rgba(61,104,173,.34);
+  border-radius: 18px;
+  background: rgba(255,255,255,.12);
+  animation: worship-panel-enter .65s cubic-bezier(.2,.7,.25,1) both;
+}
+#canciones .list-card,
+#canciones .instagram-card {
+  min-height: 66px;
+  padding: 10px 4px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  animation: none !important;
+  transform: none;
+}
+#canciones .list-card + .list-card,
+#canciones .instagram-card { border-top: 1px solid rgba(61,104,173,.2) !important; }
+#canciones .list-card:hover,
+#canciones .instagram-card:hover {
+  padding-left: 8px;
+  border-color: rgba(61,104,173,.2) !important;
+  background: transparent !important;
+  transform: none;
+}
+@keyframes worship-panel-enter {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 560px) {
+  #canciones .cards { padding: 6px 14px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #canciones .cards { animation: none !important; }
+}
+
+/* El hero se integra al fondo continuo: sin marco ni placa rectangular. */
+#inicio.hero { width: 100%; max-width: none; padding-inline: clamp(18px, 5vw, 76px); }
+#inicio .hero-panel {
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* El pie utiliza el ancho completo y repite la alineación de los extremos. */
+.site-footer { padding-inline: 0; }
+.footer-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+.footer-inner > p { color: #b8c2d2 !important; }
+.footer-links a { transition: color .18s ease, transform .18s ease; }
+.footer-links a:hover { color: #9db8e4 !important; transform: translateY(-2px); }
+@media (max-width: 760px) {
+  .footer-inner { align-items: flex-start; }
+}
+.daily-word-widget-mark svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Banner a todo lo ancho, más bajo y fundido en los cuatro bordes. */
+#inicio.hero {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 34px;
+  padding: 0;
+}
+#inicio .hero-panel {
+  width: 100%;
+  min-height: clamp(300px, 25vw, 370px);
+  padding-inline: clamp(24px, 6vw, 92px);
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#inicio .hero-photo { inset: 0; width: 100%; height: 100%; }
+#inicio .hero-photo img {
+  object-position: 38% center;
+  -webkit-mask-image: radial-gradient(ellipse 105% 108% at 40% 50%, #000 42%, rgba(0,0,0,.94) 64%, rgba(0,0,0,.58) 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 105% 108% at 40% 50%, #000 42%, rgba(0,0,0,.94) 64%, rgba(0,0,0,.58) 84%, transparent 100%);
+}
+#inicio .hero-photo:after {
+  background: linear-gradient(90deg, rgba(195,182,170,.35) 0%, transparent 12%, transparent 42%, rgba(195,182,170,.4) 68%, #c3b6aa 100%),
+    linear-gradient(180deg, #c3b6aa 0%, rgba(195,182,170,.24) 10%, transparent 24%, transparent 78%, rgba(195,182,170,.45) 91%, #c3b6aa 100%);
+}
+#inicio .hero-copy { transform: none; }
+#transmision.verse-live { margin-top: 26px; }
+#iglesia .intro-copy {
+  border-color: rgba(61,104,173,.18) !important;
+  background: rgba(226,232,240,.88) !important;
+  box-shadow: 0 16px 40px rgba(61,83,115,.08) !important;
+}
+#iglesia .intro-copy > .eyebrow { color: var(--royal-blue-hover) !important; }
+@media (max-width: 650px) {
+  #inicio.hero { margin-bottom: 38px; }
+  #inicio .hero-panel { min-height: 540px; padding: 0 22px 26px; }
+  #inicio .hero-photo { height: 62%; }
+  #inicio .hero-copy { transform: none; }
+}
+#transmision.verse-live {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  grid-template-columns: minmax(250px, .42fr) minmax(0, 1.58fr);
+  column-gap: clamp(38px, 5vw, 72px);
+  margin-top: 42px;
+  padding-inline: clamp(18px, 3vw, 42px);
+}
+@media (max-width: 800px) {
+  #transmision.verse-live { grid-template-columns: 1fr; row-gap: 34px; margin-top: 34px; }
+}
+
+/* Agenda más compacta: mantiene lectura cómoda sin ocupar tanto alto y ancho. */
+#agenda .section-inner { max-width: 1240px; padding-inline: clamp(18px, 3vw, 42px); }
+#agenda.section { padding-block: 38px; }
+#agenda .section-heading { margin-bottom: 20px; }
+#agenda .section-heading h2 { font-size: clamp(34px, 3.6vw, 44px); }
+#agenda .agenda-layout {
+  grid-template-columns: minmax(300px, .82fr) minmax(380px, 1.18fr);
+  column-gap: clamp(34px, 5vw, 64px);
+}
+#agenda .calendar-toolbar { gap: 12px; }
+#agenda .calendar-toolbar h3 { font-size: clamp(21px, 2.3vw, 28px); }
+#agenda .calendar-month-button { width: 36px; height: 36px; font-size: 24px; }
+#agenda .calendar-weekdays, #agenda .calendar-grid { gap: 3px; }
+#agenda .calendar-day, #agenda .calendar-blank { min-height: 34px; }
+#agenda .calendar-day { font-size: 13px; }
+#agenda .calendar-day.has-events::after { bottom: 3px; width: 4px; height: 4px; }
+#agenda .agenda-list-heading { margin-bottom: 10px; }
+#agenda .agenda-list-heading h3 { font-size: 24px; }
+#agenda .agenda-event-list { max-height: 330px; }
+#agenda .agenda-event-item { padding: 8px 2px; }
+#agenda .agenda-event-date { width: 40px; height: 43px; flex-basis: 40px; border-radius: 9px; }
+#agenda .agenda-event-date span { font-size: 19px; }
+#agenda .agenda-event-date small { font-size: 8px; }
+#agenda .agenda-event-copy strong { font-size: 12px; }
+#agenda .agenda-event-copy small, #agenda .agenda-event-copy > span { font-size: 11px; line-height: 1.35; }
+#agenda .agenda-event-select { gap: 10px; }
+@media (max-width: 900px) {
+  #agenda .agenda-layout { grid-template-columns: 1fr; row-gap: 24px; }
+  #agenda .agenda-event-list { max-height: 300px; }
+}
+#agenda .agenda-event-list { max-height: 260px; }
+#agenda .agenda-event-date {
+  background: #e9e6e2;
+  color: #5f5750;
+}
+#agenda .agenda-event-date small { color: #85786c; }
+#agenda .agenda-event-item:hover {
+  border-color: rgba(122,108,94,.3);
+  background: rgba(121,111,101,.035) !important;
+}
+@media (max-width: 900px) {
+  #agenda .agenda-event-list { max-height: 260px; }
+}
+
+/* Distribuir el contenido de lado a lado en escritorio, en vez de centrar cada bloque. */
+#canciones .section-inner,
+#biblias .section-inner {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: minmax(250px, .42fr) minmax(0, 1.58fr);
+  align-items: center;
+  column-gap: clamp(38px, 7vw, 96px);
+  padding-inline: clamp(18px, 3vw, 42px);
+}
+#canciones .section-heading,
+#biblias .section-heading {
+  width: 100%;
+  max-width: 370px;
+  margin: 0;
+  text-align: left;
+}
+#canciones .cards,
+#biblias .bible-resource-cards,
+#biblias .bible-resources-note {
+  grid-column: 2;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: 0;
+}
+#canciones .cards { grid-row: 1; }
+#biblias .bible-resource-cards { grid-row: 1; }
+#biblias .bible-resources-note { grid-row: 2; margin-top: -4px; }
+#agenda .section-heading {
+  max-width: 1240px;
+  margin-inline: 0;
+  text-align: left;
+}
+#agenda .section-heading p { max-width: 600px; }
+#agenda .section-inner {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: minmax(230px, .42fr) minmax(0, 1.58fr);
+  align-items: start;
+  column-gap: clamp(34px, 5vw, 72px);
+  padding-inline: clamp(18px, 3vw, 42px);
+}
+#agenda .section-heading { grid-column: 1; grid-row: 1; }
+#agenda .agenda-layout {
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(220px, .82fr) minmax(300px, 1.18fr);
+  gap: clamp(18px, 2vw, 30px);
+  margin-top: 0;
+}
+#transmision.verse-live { text-align: left; }
+#transmision .verse-copy { text-align: left; }
+#transmision .verse-copy .verse-type { align-items: flex-start; }
+#transmision .live-content { text-align: left; }
+#transmision .live-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(120px, .8fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: clamp(18px, 3vw, 38px);
+}
+#transmision .live-visual { min-height: 110px; justify-items: center; }
+@media (max-width: 900px) {
+  #canciones .section-inner,
+  #biblias .section-inner { grid-template-columns: 1fr; row-gap: 22px; }
+  #canciones .section-heading,
+  #biblias .section-heading { max-width: 680px; }
+  #canciones .cards,
+  #biblias .bible-resource-cards,
+  #biblias .bible-resources-note { grid-column: 1; width: 100%; max-width: 760px; margin-inline: auto; }
+  #canciones .cards,
+  #biblias .bible-resource-cards { grid-row: auto; }
+  #biblias .bible-resources-note { grid-row: auto; margin-top: -14px; }
+  #agenda .section-heading { text-align: left; }
+  #agenda .section-inner { grid-template-columns: 1fr; row-gap: 20px; }
+  #agenda .section-heading, #agenda .agenda-layout { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  #transmision .verse-copy,
+  #transmision .live-content { text-align: center; }
+  #transmision .verse-copy .verse-type { align-items: center; }
+  #transmision .live-visual { justify-items: center; }
+}
+@media (max-width: 800px) {
+  #transmision .live-card { grid-template-columns: minmax(0, 1.2fr) minmax(110px, .8fr); }
+}
+@media (max-width: 560px) {
+  #transmision .live-card { grid-template-columns: 1fr; }
+}
+
+/* Ventana lateral derecha tipo lista de canales, con accesos a las secciones. */
+.home-section-rail {
+  position: fixed;
+  z-index: 70;
+  top: 50%;
+  right: 0;
+  width: 244px;
+  max-height: min(66vh, 420px);
+  overflow: auto;
+  border: 1px solid rgba(121,108,96,.2);
+  border-right: 0;
+  border-radius: 16px 0 0 16px;
+  background: rgba(248,246,242,.97);
+  box-shadow: 0 14px 42px rgba(42,34,27,.16);
+  backdrop-filter: blur(14px);
+  transform: translateY(-50%);
+  transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .2s ease;
+}
+.home-section-rail-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(121,108,96,.16);
+  background: transparent;
+  color: #3a3028;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.home-section-rail-toggle > span:first-child { color: var(--royal-blue); font-size: 17px; }
+.home-section-rail-toggle strong { font-size: 13px; letter-spacing: .04em; }
+.home-section-rail-chevron { margin-left: auto; color: var(--royal-blue); font-size: 22px; transition: transform .2s ease; }
+.home-section-rail-links { display: grid; gap: 3px; padding: 8px; }
+.home-section-rail-links a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: #4e453e;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, padding-left .18s ease;
+}
+.home-section-rail-links a > span:first-child { width: 20px; color: #9b7b59; font-size: 16px; text-align: center; }
+.home-section-rail-links a:hover,
+.home-section-rail-links a:focus-visible { padding-left: 14px; background: rgba(61,104,173,.09); color: var(--royal-blue-hover); outline: none; }
+.home-section-rail.is-collapsed { transform: translate(calc(100% - 48px), -50%); }
+.home-section-rail.is-collapsed .home-section-rail-toggle { width: 292px; }
+.home-section-rail.is-collapsed .home-section-rail-toggle strong,
+.home-section-rail.is-collapsed .home-section-rail-links { visibility: hidden; }
+.home-section-rail.is-collapsed .home-section-rail-chevron { transform: rotate(180deg); }
+#transmision, #canciones, #biblias, #agenda { scroll-margin-top: 105px; }
+@media (max-width: 760px) {
+  .home-section-rail { transform: translate(calc(100% - 48px), -50%); }
+  .home-section-rail.is-open { transform: translateY(-50%); }
+  .home-section-rail.is-open .home-section-rail-toggle { width: 100%; }
+  .home-section-rail:not(.is-open) .home-section-rail-toggle strong,
+  .home-section-rail:not(.is-open) .home-section-rail-links { visibility: hidden; }
+  .home-section-rail.is-open .home-section-rail-chevron { transform: rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-section-rail, .home-section-rail-links a, .home-section-rail-chevron { transition: none; }
+}
+
+/* Debajo del banner: contenido principal centrado y panel de secciones de alto completo. */
+.home-below-hero-layout {
+  display: grid;
+  width: min(100%, 1540px);
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 48px);
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 42px);
+}
+.home-primary-content { width: min(100%, 980px); min-width: 0; margin-inline: auto; }
+.home-primary-content > section { width: 100%; }
+.home-section-rail:not(.is-ready) { display: none; }
+.home-section-rail.is-ready {
+  position: sticky;
+  z-index: 20;
+  top: 108px;
+  right: auto;
+  width: 100%;
+  height: calc(100vh - 120px);
+  max-height: none;
+  min-height: min(440px, calc(100vh - 120px));
+  overflow: auto;
+  padding: 20px 14px;
+  border: 0;
+  border-left: 2px solid rgba(170,116,68,.48);
+  border-radius: 0;
+  background: rgba(248,246,242,.72);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  transform: none;
+}
+.home-section-rail-heading { padding: 4px 8px 16px; border-bottom: 1px solid rgba(121,108,96,.17); }
+.home-section-rail-heading > span { color: #937557; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.home-section-rail-heading h2 { margin: 5px 0 3px; color: #30251e; font: 500 24px/1.15 "Bodoni MT",Didot,Georgia,serif; }
+.home-section-rail-heading p { margin: 0; color: #776b60; font-size: 11px; line-height: 1.45; }
+.home-rail-quicklinks { display: grid; gap: 4px; padding: 9px 0; border-bottom: 1px solid rgba(121,108,96,.17); }
+.home-rail-quicklinks a { display: flex; min-height: 36px; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 7px; color: #4e453e; font-size: 11px; font-weight: 700; text-decoration: none; transition: background .18s ease,color .18s ease; }
+.home-rail-quicklinks a span:first-child { width: 18px; color: var(--royal-blue); font-size: 15px; text-align: center; }
+.home-rail-quicklinks a span:last-child { margin-left: auto; color: #8e7b68; }
+.home-rail-quicklinks a:hover { background: rgba(61,104,173,.08); color: var(--royal-blue-hover); }
+.home-section-rail-accordions { display: grid; gap: 5px; padding-top: 10px; }
+.home-rail-accordion { border-bottom: 1px solid rgba(121,108,96,.18); }
+.home-rail-accordion > summary {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  color: #40362d;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.home-rail-accordion > summary::-webkit-details-marker { display: none; }
+.home-rail-accordion > summary::after { content: "+"; margin-left: auto; color: #806247; font-size: 17px; font-weight: 400; }
+.home-rail-accordion[open] > summary { background: rgba(170,116,68,.09); color: #704214; }
+.home-rail-accordion[open] > summary::after { content: "−"; }
+.home-rail-accordion > summary > span:first-child { width: 20px; color: var(--royal-blue); font-size: 16px; text-align: center; }
+.home-rail-detail { max-height: calc(100vh - 205px); overflow: auto; padding: 8px 5px 13px; }
+.home-rail-agenda { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(121,108,96,.2); }
+.home-rail-agenda > h3 { margin: 0 0 5px; color: #40362d; font-size: 14px; line-height: 1.3; }
+.home-rail-agenda .home-rail-detail { max-height: none; padding: 4px 2px 0; }
+.home-rail-link-accordion .home-rail-detail p { margin: 4px 0 8px; color: #66594e; font-size: 10px; line-height: 1.45; }
+.home-rail-more-link { color: var(--royal-blue-hover); font-size: 10px; font-weight: 750; text-decoration: none; }
+.home-rail-more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.home-section-rail #transmision.verse-live,
+.home-section-rail #canciones.section,
+.home-section-rail #biblias.section,
+.home-section-rail #agenda.section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+.home-section-rail #transmision.verse-live { display: block; }
+.home-section-rail #transmision .verse-copy { padding: 4px 2px 10px; text-align: left; }
+.home-section-rail #transmision .verse-copy .verse-top { font-size: 15px; }
+.home-section-rail #transmision .verse-copy .verse-word { font-size: 34px; }
+.home-section-rail #transmision .verse-copy .verse-script { font-size: 20px; }
+.home-section-rail #transmision .verse-copy .verse-caption { margin: 7px 0 0; font-size: 10px; }
+.home-section-rail #transmision .live-card { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 8px 2px; }
+.home-section-rail #transmision .live-content { padding: 0; text-align: left; }
+.home-section-rail #transmision .live-content h2 { margin: 8px 0 5px; font-size: 18px; }
+.home-section-rail #transmision .live-content p,
+.home-section-rail #transmision .live-hint { font-size: 11px; }
+.home-section-rail #transmision .live-visual { min-height: 66px; }
+.home-section-rail #canciones .section-inner,
+.home-section-rail #biblias .section-inner,
+.home-section-rail #agenda .section-inner { display: block; width: 100%; max-width: none; padding: 0; }
+.home-section-rail #canciones .section-heading,
+.home-section-rail #biblias .section-heading,
+.home-section-rail #agenda .section-heading { max-width: none; margin: 0 0 8px; text-align: left; }
+.home-section-rail #agenda .section-heading { display: none; }
+.home-section-rail #canciones .section-heading h2,
+.home-section-rail #biblias .section-heading h2,
+.home-section-rail #agenda .section-heading h2 { margin: 3px 0 5px; font-size: 19px; }
+.home-section-rail #canciones .section-heading p,
+.home-section-rail #biblias .section-heading p,
+.home-section-rail #agenda .section-heading p { font-size: 10px; line-height: 1.45; }
+.home-section-rail #canciones .cards,
+.home-section-rail #biblias .bible-resource-cards { display: grid; width: 100%; max-width: none; margin: 0; padding: 0; gap: 3px; border: 0; background: transparent; animation: none; }
+.home-section-rail #canciones .list-card,
+.home-section-rail #canciones .instagram-card,
+.home-section-rail #biblias .bible-download-card { min-height: 0; padding: 8px 2px; border: 0 !important; border-bottom: 1px solid rgba(121,108,96,.15) !important; border-radius: 0; background: transparent !important; }
+.home-section-rail #canciones .instagram-thumb { width: 54px; height: 40px; flex-basis: 54px; }
+.home-section-rail #canciones .list-card h3,
+.home-section-rail #biblias .bible-download-card h3 { font-size: 12px; }
+.home-section-rail #canciones .list-card p,
+.home-section-rail #biblias .bible-download-card p { font-size: 10px; line-height: 1.35; }
+.home-section-rail #biblias .bible-resources-note { width: 100%; margin: 8px 0 0; font-size: 9px; line-height: 1.4; }
+.home-section-rail #agenda .agenda-layout { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+.home-section-rail #agenda .calendar-panel,
+.home-section-rail #agenda .agenda-list-panel { min-width: 0; padding: 4px 0; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.home-section-rail #agenda .calendar-toolbar h3 { font-size: 16px; }
+.home-section-rail #agenda .calendar-month-button { width: 28px; height: 28px; font-size: 18px; }
+.home-section-rail #agenda .calendar-weekdays,
+.home-section-rail #agenda .calendar-grid { gap: 1px; }
+.home-section-rail #agenda .calendar-weekdays span { font-size: 8px; }
+.home-section-rail #agenda .calendar-day,
+.home-section-rail #agenda .calendar-blank { min-height: 25px; font-size: 10px; }
+.home-section-rail #agenda .calendar-legend { margin: 5px 0; font-size: 9px; }
+.home-section-rail #agenda .agenda-list-heading h3 { font-size: 17px; }
+.home-section-rail #agenda .agenda-event-list { max-height: 165px; }
+.home-section-rail #agenda .agenda-event-item { padding: 6px 0; }
+.home-section-rail #agenda .agenda-event-copy strong { font-size: 10px; }
+.home-section-rail #agenda .agenda-event-copy small,
+.home-section-rail #agenda .agenda-event-copy > span { font-size: 9px; }
+.home-section-rail #agenda .agenda-event-date { width: 33px; height: 37px; flex-basis: 33px; }
+.home-section-rail #agenda .agenda-event-date span { font-size: 16px; }
+@media (max-width: 980px) {
+  .home-below-hero-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 16px; padding-inline: 16px; }
+}
+@media (max-width: 760px) {
+  .home-below-hero-layout { grid-template-columns: 1fr; }
+  .home-section-rail.is-ready { position: static; width: 100%; height: auto; max-height: none; min-height: 0; order: -1; border: 1px solid rgba(121,108,96,.18); padding: 14px; }
+  .home-rail-detail { max-height: 38vh; }
+}
+
+/* Páginas internas del directorio de templos y del editorial de memoria. */
+.temples-page, .editorial-page { min-height: 72vh; padding: clamp(44px,7vw,88px) 22px; background: transparent; }
+.temples-inner, .editorial-inner { width: min(100%, 900px); margin-inline: auto; }
+.temples-inner > .eyebrow, .editorial-inner > .eyebrow { color: #806247; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+.temples-inner h1, .editorial-inner h1 { margin: 8px 0 12px; color: #30251e; font: 500 clamp(38px,5vw,58px)/1.08 "Bodoni MT",Didot,Georgia,serif; }
+.temples-lead, .editorial-subtitle { max-width: 680px; margin: 0 0 28px; color: #66594e; font-size: 16px; line-height: 1.7; }
+.temples-region { display: flex; align-items: center; gap: 13px; margin: 0 0 14px; color: #6d6259; font-size: 12px; }
+.temples-region strong { padding: 6px 10px; border-radius: 999px; background: rgba(61,104,173,.08); color: #31558f; font-size: 11px; }
+.temple-entry { padding: clamp(20px,3vw,30px) 0; border-top: 1px solid rgba(92,76,61,.2); border-bottom: 1px solid rgba(92,76,61,.2); }
+.temple-entry h2 { margin: 8px 0; color: #30251e; font: 500 clamp(25px,3.2vw,34px)/1.2 "Bodoni MT",Didot,Georgia,serif; }
+.temple-entry > p, .temple-details p, .temple-details address { color: #5b5047; font-size: 14px; line-height: 1.7; }
+.temple-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 30px; margin: 20px 0; }
+.temple-details strong { color: #45382d; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.temple-details p, .temple-details address { margin: 5px 0 0; font-style: normal; }
+.temple-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.temple-actions .button { background: var(--royal-blue); }
+.temples-network { margin-top: 18px; color: #74685d; font-size: 12px; }
+.temples-network a, .editorial-sources a { color: var(--royal-blue-hover); font-weight: 700; text-underline-offset: 3px; }
+.editorial-personal-note { display: flex; gap: 13px; margin: 30px 0; padding: 17px 0; border-top: 1px solid rgba(170,116,68,.25); border-bottom: 1px solid rgba(170,116,68,.25); color: #5a4939; }
+.editorial-personal-note > span { color: #a98764; font: 500 42px/.8 Georgia,serif; }
+.editorial-personal-note p { margin: 0; font: italic 18px/1.6 Georgia,serif; }
+.editorial-body p { color: #4e453e; font-size: 15px; line-height: 1.9; }
+.editorial-sources { display: grid; gap: 9px; margin: 30px 0 20px; padding: 18px 0; border-top: 1px solid rgba(92,76,61,.18); border-bottom: 1px solid rgba(92,76,61,.18); }
+.editorial-sources h2 { margin: 0 0 4px; color: #3c3028; font-size: 15px; }
+.editorial-sources a { font-size: 12px; }
+@media (max-width: 640px) { .temple-details { grid-template-columns: 1fr; gap: 12px; } .temple-actions { align-items: flex-start; flex-direction: column; } }
+
+/* Transmisión sin el bloque bíblico; la cita vive en Cantamos juntos. */
+.transmission-only.verse-live { display: flex; justify-content: center; grid-template-columns: 1fr; }
+.transmission-only .live-card { width: min(100%, 900px); grid-template-columns: minmax(0,1.2fr) minmax(180px,.8fr); gap: clamp(28px,5vw,70px); }
+.home-section-rail #transmision.transmission-only .live-card { width: 100%; grid-template-columns: 1fr; gap: 10px; }
+
+.worship-page { min-height: 72vh; padding: clamp(34px,6vw,70px) 22px 80px; }
+.worship-page-inner { width: min(100%, 1040px); margin-inline: auto; }
+.worship-back-link { display: inline-block; margin-bottom: 24px; }
+.worship-page-heading { margin: 0 auto 30px; text-align: center; }
+.worship-page-heading .eyebrow { color: #806247; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+.worship-page-heading h1 { margin: 7px 0 8px; color: #30251e; font: 500 clamp(34px,4vw,48px)/1.1 "Bodoni MT",Didot,Georgia,serif; }
+.worship-page-heading p { margin: 0; color: #66594e; font-size: 14px; }
+.worship-verse { margin: 0 auto 24px; padding: 17px 24px; border-top: 1px solid rgba(92,76,61,.18); border-bottom: 1px solid rgba(92,76,61,.18); background: rgba(195,182,170,.16); }
+.worship-verse .verse-copy { text-align: center; }
+.worship-verse .verse-type { display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.02; }
+.worship-verse .verse-top { font-size: 17px; letter-spacing: .18em; }
+.worship-verse .verse-word { margin: 2px 0; font-size: clamp(35px,4.5vw,54px); letter-spacing: .08em; }
+.worship-verse .verse-script { position: static; transform: none; margin: 0; color: #8a6c50; font-size: clamp(19px,2.3vw,26px); }
+.worship-verse .verse-caption { margin: 8px 0 0; font-size: 11px; }
+.worship-page-links { display: grid; gap: 0; }
+.worship-page-links > .list-card,
+.worship-page-links > .instagram-card { min-height: 64px; padding: 12px 8px; border: 0 !important; border-bottom: 1px solid rgba(121,108,96,.2) !important; border-radius: 0; background: transparent !important; box-shadow: none; }
+.worship-page-links .list-card h2 { margin: 0 0 4px; color: #30251e; font-size: 14px; }
+.worship-page-links .list-card p { margin: 0; color: #66594e; font-size: 12px; }
+.worship-page-links .instagram-thumb { width: 60px; height: 44px; flex-basis: 60px; }
+.home-section-rail .rail-mirror-section { display: block; width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important; text-align: left; }
+.home-section-rail .rail-mirror-section .section-inner { display: block; width: 100%; max-width: none; padding: 0; }
+.home-section-rail .rail-mirror-section .section-heading { max-width: none; margin: 0 0 8px; text-align: left; }
+.home-section-rail .rail-mirror-section .section-heading h2 { margin: 3px 0 5px; font-size: 19px; }
+.home-section-rail .rail-mirror-section .section-heading p { font-size: 10px; line-height: 1.45; }
+.home-section-rail .rail-mirror-section .cards { display: grid; width: 100%; max-width: none; margin: 0; padding: 0; gap: 3px; border: 0; background: transparent; animation: none; }
+.home-section-rail .rail-mirror-section .list-card,
+.home-section-rail .rail-mirror-section .instagram-card { min-height: 0; padding: 8px 2px; border: 0 !important; border-bottom: 1px solid rgba(121,108,96,.15) !important; border-radius: 0; background: transparent !important; }
+.home-section-rail .rail-mirror-section .list-card h3 { font-size: 12px; }
+.home-section-rail .rail-mirror-section .list-card p { font-size: 10px; line-height: 1.35; }
+.home-section-rail .rail-mirror-section .instagram-thumb { width: 54px; height: 40px; flex-basis: 54px; }
+.home-section-rail .rail-mirror-section .bible-resource-cards { display: grid; grid-template-columns: 1fr; }
+.home-section-rail .rail-mirror-section .bible-resources-note { width: 100%; margin: 8px 0 0; font-size: 9px; line-height: 1.4; }
+.home-section-rail .rail-mirror-section.transmission-only .live-card { width: 100%; grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 8px 2px; }
+.home-section-rail .rail-mirror-section.transmission-only .live-content { padding: 0; text-align: left; }
+.home-section-rail .rail-mirror-section.transmission-only .live-content h2 { margin: 8px 0 5px; font-size: 18px; }
+.home-section-rail .rail-mirror-section.transmission-only .live-content p,
+.home-section-rail .rail-mirror-section.transmission-only .live-hint { font-size: 11px; }
+.home-section-rail .rail-mirror-section.transmission-only .live-visual { min-height: 66px; }
+.home-primary-content .transmission-only.verse-live { display: flex; max-width: none; justify-content: center; margin: 24px auto 42px; padding: clamp(18px,3vw,30px); }
+.home-primary-content .transmission-only .live-card { width: min(100%, 1000px); }
+.home-primary-content #canciones.section,
+.home-primary-content #biblias.section { margin-top: 24px; margin-bottom: 42px; }
+.home-primary-content #canciones .cards,
+.home-primary-content #biblias .bible-resource-cards { max-width: 900px; margin-inline: auto; }
+.home-primary-content #canciones .worship-verse { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(100%, 560px); max-width: 560px; margin: 26px auto 0; }
+.home-section-rail .rail-mirror-section .worship-verse { margin: 8px 0; padding: 9px 4px; }
+.home-section-rail .rail-mirror-section .worship-verse .verse-top { font-size: 10px; }
+.home-section-rail .rail-mirror-section .worship-verse .verse-word { font-size: 24px; }
+.home-section-rail .rail-mirror-section .worship-verse .verse-script { font-size: 15px; }
+.home-section-rail .rail-mirror-section .worship-verse .verse-caption { margin: 5px 0 0; font-size: 8px; }
+@media (max-width: 900px) { .home-primary-content #canciones .worship-verse { grid-column: 1; grid-row: auto; width: min(100%, 560px); } }
+@media (max-width: 700px) { .transmission-only .live-card { grid-template-columns: 1fr; } .worship-verse { padding-inline: 12px; } }
+
+/* El inicio conserva el mini calendario como acceso directo; el detalle vive en su página. */
+.home-rail-calendar { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(121,108,96,.2); }
+.home-rail-calendar-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: #40362d; font-size: 14px; font-weight: 750; text-decoration: none; }
+.home-rail-calendar-title span { color: var(--royal-blue); font-size: 13px; }
+.home-rail-calendar-title:hover { color: var(--royal-blue-hover); }
+.mini-calendar .calendar-toolbar { gap: 4px; margin-bottom: 5px; }
+.mini-calendar .calendar-month-button { width: 28px; height: 28px; flex: 0 0 28px; font-size: 17px; }
+.mini-calendar .calendar-toolbar h3 { margin: 0; color: #40362d; font: 500 13px/1.1 "Bodoni MT",Didot,Georgia,serif; white-space: nowrap; }
+.mini-calendar .calendar-weekdays,.mini-calendar .calendar-grid { gap: 1px; }
+.mini-calendar .calendar-weekdays span { font-size: 7px; }
+.mini-calendar .calendar-day,.mini-calendar .calendar-blank { min-height: 24px; font-size: 9px; }
+.mini-calendar .calendar-day { text-decoration: none; }
+.mini-calendar .calendar-day.has-events::after { bottom: 2px; width: 3px; height: 3px; }
+.mini-calendar .calendar-legend { margin: 5px 0 2px; font-size: 8px; }
+.mini-calendar .calendar-legend span { width: 6px; height: 6px; }
+
+/* Vista amplia independiente para el calendario y la lista de actividades. */
+.calendar-page { min-height: 75vh; padding: clamp(42px,6vw,76px) 24px 88px; }
+.calendar-page-heading { display: flex; width: min(100%,1180px); flex-direction: column; align-items: center; margin: 0 auto 48px; text-align: center; }
+.calendar-page-heading > .text-link { align-self: flex-start; margin-bottom: 38px; }
+.calendar-page-heading .eyebrow { display: block; color: var(--royal-blue-hover); font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+.calendar-page-heading h1 { margin: 7px 0 8px; color: #30251e; font: 500 clamp(36px,5vw,54px)/1.08 "Bodoni MT",Didot,Georgia,serif; }
+.calendar-page-heading p { margin: 0; color: #66594e; font-size: 15px; }
+.calendar-page #agenda.calendar-events-section { padding: 0; background: transparent; }
+.calendar-page #agenda .section-inner { display: block !important; width: min(100%,1180px); max-width: 1180px; margin: 0 auto; padding: 0; }
+.calendar-page #agenda .agenda-layout { display: grid !important; width: 100%; grid-template-columns: minmax(280px,.82fr) minmax(0,1.18fr); grid-column: auto; grid-row: auto; gap: clamp(30px,4vw,58px); margin: 0 auto; }
+.calendar-page #agenda .calendar-panel,.calendar-page #agenda .agenda-list-panel { padding: clamp(18px,2.5vw,30px); }
+.calendar-page #agenda .agenda-event-list { max-height: min(68vh,720px); }
+.calendar-page #agenda .agenda-list-heading h2 { margin: 4px 0 12px; color: #30251e; font: 500 26px/1.2 "Bodoni MT",Didot,Georgia,serif; }
+@media (max-width: 760px) { .calendar-page #agenda .agenda-layout { grid-template-columns: 1fr; } .calendar-page #agenda .agenda-event-list { max-height: 50vh; } }

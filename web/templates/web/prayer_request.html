@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% block title %}Solicitud de oración · IPA Curicó{% endblock %}
+{% block content %}
+<section class="section prayer-page">
+    <div class="section-inner">
+        <a class="kids-back-link" href="{% url 'web:home' %}">← Volver al inicio</a>
+        <div class="prayer-form-panel">
+            <span class="eyebrow">{{ site.prayer_eyebrow }}</span>
+            <h1>{{ site.prayer_title }}</h1>
+            <p class="prayer-intro">{{ site.prayer_description }}</p>
+            {% if submitted %}
+                <div class="prayer-success" role="status">
+                    <span aria-hidden="true">♡</span>
+                    <h2>Recibimos tu solicitud</h2>
+                    <p>Gracias por confiar en nosotros. Acompañaremos tu petición en oración.</p>
+                </div>
+                <a class="text-link" href="{% url 'web:home' %}">Volver al inicio →</a>
+            {% else %}
+                <form method="post" class="prayer-form">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+                    <div class="prayer-field">
+                        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                        {{ form.name }}
+                        {% for error in form.name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="prayer-field">
+                        <label for="{{ form.contact.id_for_label }}">{{ form.contact.label }}</label>
+                        {{ form.contact }}
+                        <small>Solo si quieres que podamos responderte.</small>
+                        {% for error in form.contact.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="prayer-field">
+                        <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                        {{ form.message }}
+                        {% for error in form.message.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <p class="prayer-privacy">Tu solicitud se comparte de forma privada con el equipo pastoral para acompañarte.</p>
+                    <button class="button" type="submit">{{ site.prayer_button }} →</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

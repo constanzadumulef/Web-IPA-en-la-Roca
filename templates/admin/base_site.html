@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('IPA Curicó · Administración') }}{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}" class="ipa-admin-brand" aria-label="IPA Curicó · Administración">
+        <span class="ipa-admin-name">IPA</span>
+        <span class="ipa-admin-city">Curicó</span>
+        <span class="ipa-admin-suffix">· Administración</span>
+    </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+{% block userlinks %}{{ block.super }} <a href="{% url 'web:portal_profile' %}">Mi perfil</a> <a href="{% url 'web:portal_password_change' %}">Cambiar contraseña</a>{% endblock %}
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'web/admin.css' %}?v=20261014-2">
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "web/portal/base.html" %}
+{% block title %}Ingresar a mi espacio · IPA Curicó{% endblock %}
+{% block content %}
+<div class="portal-login-topline"><a class="portal-home-back" href="{% url 'web:home' %}">← Volver al inicio</a></div>
+<section class="portal-login-card">
+    <span class="portal-eyebrow">IPA CURICÓ · EN LA ROCA</span>
+    <h1>Ingreso al equipo IPA</h1>
+    <p class="portal-lead">Indica tu credencial autorizada: Administrador, Pastor o Líder.</p>
+    <form method="post" class="portal-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="portal-form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <label for="id_username">Usuario</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <label for="id_password">Contraseña</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <button class="portal-button" type="submit">Ingresar <span aria-hidden="true">→</span></button>
+    </form>
+</section>
+{% endblock %}

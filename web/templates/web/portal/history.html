@@ -1,0 +1,18 @@
+{% extends "web/portal/base.html" %}
+{% block title %}Historial de operaciones · IPA Curicó{% endblock %}
+{% block content %}
+<section class="portal-section history-page">
+    <a class="kids-back-link" href="{% url 'web:portal_dashboard' %}">← Volver a mi espacio</a>
+    <div class="portal-section-heading"><div><span class="portal-eyebrow">{{ role_label }}</span><h1>Historial de operaciones</h1></div><p>Movimientos relevantes registrados en el sistema.</p></div>
+    <div class="activity-list">
+        {% for entry in page %}
+            <article class="activity-entry"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y · H:i" }}</time><span><strong>{{ entry.actor.get_full_name|default:entry.actor.username|default:"Visitante" }}</strong> · {{ entry.action }} · {{ entry.summary }}</span></article>
+        {% empty %}<p class="agenda-empty">Aún no hay operaciones registradas.</p>{% endfor %}
+    </div>
+    {% if page.has_other_pages %}<nav class="history-pagination" aria-label="Páginas del historial">
+        {% if page.has_previous %}<a href="?pagina={{ page.previous_page_number }}">← Anterior</a>{% endif %}
+        <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?pagina={{ page.next_page_number }}">Siguiente →</a>{% endif %}
+    </nav>{% endif %}
+</section>
+{% endblock %}

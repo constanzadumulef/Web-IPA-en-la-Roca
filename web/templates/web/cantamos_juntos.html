@@ -1,0 +1,41 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}Cantamos juntos · IPA Curicó en la Roca{% endblock %}
+{% block content %}
+<section class="worship-page">
+    <div class="worship-page-inner">
+        <a class="text-link worship-back-link" href="{% url 'web:home' %}">← Volver al inicio</a>
+        <header class="worship-page-heading">
+            <span class="eyebrow">{{ site.worship_black }}</span>
+            <h1>{{ site.worship_title }}</h1>
+            <p>{{ site.worship_description }}</p>
+        </header>
+
+        <section class="worship-verse" aria-label="Palabra bíblica">
+            <div class="verse-copy">
+                <span class="eyebrow">{{ site.verse_reference }}</span>
+                <div class="verse-type" aria-label="{{ site.verse_prefix }} {{ site.verse_word }} {{ site.verse_script }}">
+                    <span class="verse-top">{{ site.verse_prefix }}</span>
+                    <span class="verse-word">{{ site.verse_word }}</span>
+                    <span class="verse-script">{{ site.verse_script }}</span>
+                </div>
+                <p class="verse-caption">«{{ site.verse_quote }}» <strong>— {{ site.verse_reference }}</strong></p>
+            </div>
+        </section>
+
+        <div class="worship-page-links">
+            {% if site.playlist_url %}
+                <a class="card list-card" href="{{ site.playlist_url }}" target="_blank" rel="noopener noreferrer"><span class="round-icon" aria-hidden="true">♫</span><span><h2>{{ site.playlist_title }}</h2><p>{{ site.playlist_description }}</p></span><span class="arrow" aria-hidden="true">↗</span></a>
+            {% else %}
+                <article class="card list-card"><span class="round-icon" aria-hidden="true">♫</span><span><h2>{{ site.playlist_title }}</h2><p>{{ site.playlist_description }}</p></span></article>
+            {% endif %}
+            {% if site.live_url %}
+                <a class="card list-card" href="{{ site.live_url }}" target="_blank" rel="noopener noreferrer"><span class="round-icon" aria-hidden="true">▶</span><span><h2>{{ site.live_card_title }}</h2><p>{{ site.live_card_description }}</p></span><span class="arrow" aria-hidden="true">↗</span></a>
+            {% else %}
+                <a class="card list-card" href="{% url 'web:home' %}#transmision"><span class="round-icon" aria-hidden="true">▶</span><span><h2>{{ site.live_card_title }}</h2><p>{{ site.live_card_description }}</p></span><span class="arrow" aria-hidden="true">↗</span></a>
+            {% endif %}
+            <a class="card instagram-card" href="{{ site.instagram_url|default:'https://www.instagram.com/ipa_roca/' }}" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Instagram"><img class="instagram-thumb" src="{% static 'web/images/instagram-perfil.png' %}" alt="Perfil de IPA en Instagram" loading="lazy"><span class="instagram-strip"><span aria-hidden="true">📸</span> Síguenos en Instagram</span></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

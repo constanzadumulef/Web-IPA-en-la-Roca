@@ -1,0 +1,15 @@
+{% extends "web/portal/base.html" %}
+{% block title %}Mis datos · IPA Curicó{% endblock %}
+{% block content %}
+<section class="account-form-card">
+    <a class="kids-back-link" href="{% url 'web:portal_dashboard' %}">← Volver a mi espacio</a>
+    <span class="portal-eyebrow">{{ role_label }}</span>
+    <h1>Mis datos</h1>
+    <p>Actualiza la información de tu cuenta. Tu nombre de usuario no se puede cambiar aquí.</p>
+    <form method="post" class="account-form">{% csrf_token %}
+        {% for field in form %}<label>{{ field.label }}{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+        <button class="portal-button" type="submit">Guardar mis datos →</button>
+    </form>
+    <a class="note-edit" href="{% url 'web:portal_password_change' %}">Cambiar mi contraseña</a>
+</section>
+{% endblock %}

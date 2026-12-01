@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6f2">
+    <title>{% block title %}Mi espacio · IPA Curicó{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'web/site.css' %}?v=20261130-glass-cards">
+    <link rel="stylesheet" href="{% static 'web/portal.css' %}?v=20261130-unified-login-1">
+</head>
+<body class="portal-page">
+    <header class="portal-header">
+        <a class="brand" href="{% url 'web:home' %}" aria-label="IPA Curicó, inicio">
+            <img src="{% static 'web/images/ipa-identidad.png' %}" alt="">
+            <span>{{ site_content.brand_name }} <small>{{ site_content.brand_tagline }}</small></span>
+        </a>
+        {% if request.user.is_authenticated %}
+            <div class="portal-user-tools">
+                <span>Hola, {{ request.user.first_name|default:request.user.username }}</span>
+                <form method="post" action="{% url 'web:portal_logout' %}">{% csrf_token %}<button class="portal-logout" type="submit">Salir</button></form>
+            </div>
+        {% endif %}
+    </header>
+    <main class="portal-main">
+        {% if messages %}
+            <div class="portal-messages" aria-live="polite">
+                {% for message in messages %}<p class="portal-message portal-message--{{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="portal-footer">{{ site_content.footer_brand }} · Un espacio privado para nuestro equipo</footer>
+</body>
+</html>

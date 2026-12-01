@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block title %}Templos · IPA Curicó en la Roca{% endblock %}
+{% block content %}
+<section class="temples-page">
+    <div class="temples-inner">
+        <span class="eyebrow">IPA · EN LA ROCA</span>
+        <h1>Templos</h1>
+        <p class="temples-lead">Encuentra un lugar para congregarte y compartir en comunidad.</p>
+        <div class="temples-region"><span>Región</span><strong>Maule</strong></div>
+        <article class="temple-entry">
+            <span class="eyebrow">CURICÓ · REGIÓN DEL MAULE</span>
+            <h2>Iglesia Pentecostal Apostólica en la Roca</h2>
+            <p>Una comunidad de fe con las puertas abiertas. Será un gusto recibirte.</p>
+            <div class="temple-details">
+                <div><strong>Dirección</strong><address>{{ site.welcome_address }}</address></div>
+                <div><strong>Reuniones</strong><p>{{ site.welcome_schedule|linebreaksbr }}</p></div>
+            </div>
+            <div class="temple-actions">
+                <a class="button" href="https://www.google.com/maps/search/{{ site.welcome_address|urlencode }}+Curic%C3%B3+Chile" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+                <a class="text-link" href="{% url 'web:home' %}#contacto">Contactar a la iglesia →</a>
+            </div>
+        </article>
+        <p class="temples-network">Para conocer otros templos de la misión, visita el <a href="https://pentecostalapostolica.cl/templos/" target="_blank" rel="noopener noreferrer">directorio nacional de IPA ↗</a>.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Símbolos de la Santa Cena</title>
+  <desc id="desc">Ilustración cálida de pan y una copa sobre fondo cappuccino.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f3e8dc"/><stop offset="1" stop-color="#dfc3a7"/></linearGradient>
+    <linearGradient id="cup" x2="1" y2="1"><stop stop-color="#bd8958"/><stop offset="1" stop-color="#704214"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <ellipse cx="450" cy="485" rx="270" ry="34" fill="#62452e" opacity=".17" filter="url(#shadow)"/>
+  <ellipse cx="450" cy="440" rx="248" ry="56" fill="#faf6f0" stroke="#c8a27e" stroke-width="5"/>
+  <ellipse cx="450" cy="426" rx="205" ry="34" fill="#ead6c1"/>
+  <path d="M276 355c-17-52 22-110 83-117 42-54 124-44 149 7 54-5 87 43 71 91-18 53-78 79-170 74-66-3-116-19-133-55z" fill="#d9a66d" stroke="#aa7444" stroke-width="8"/>
+  <path d="M323 302c30 12 51 31 63 58m28-113c-5 34 2 62 22 87m48-84c-12 35-10 62 8 86m39-61c-19 19-27 42-24 69" fill="none" stroke="#f4d8b5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M585 225h125l-17 112c-4 26-23 46-46 49v34h46v22H601v-22h46v-34c-24-3-42-23-46-49z" fill="url(#cup)" stroke="#68421f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M590 246h115" stroke="#e8c49d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M625 275c18 10 35 10 53 0" fill="none" stroke="#e8c49d" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg>

@@ -1,0 +1,93 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}{{ site.about_vision_title }} · IPA Curicó{% endblock %}
+{% block content %}
+<section class="vision-hero">
+    <div class="vision-portrait">
+        <img src="{% static 'web/images/vision-pastores.png' %}" alt="Pastora Eli Salinas y Pastor Cristian Olguín">
+        <p class="pastors-caption">Pastora Eli Salinas y Pastor Cristian Olguín</p>
+    </div>
+    <div class="vision-copy">
+        <span class="eyebrow">{{ site.brand_tagline }}</span>
+        <h1>{{ site.about_vision_title }}</h1>
+        <h2>Visión de IPA en la Roca <span>(Iglesia Pentecostal Apostólica)</span></h2>
+        <p>{{ site.about_vision_text }}</p>
+        <small class="vision-review-note">Esta propuesta puede seguir ajustándose junto al liderazgo de la iglesia.</small>
+    </div>
+</section>
+
+<section class="church-content-section church-story-section" id="historia">
+    <div class="church-content-inner">
+        <span class="eyebrow">IPA · Curicó</span>
+        <h2>Nuestra historia</h2>
+        <p>La historia de Iglesia Pentecostal Apostólica en la Roca comienza en febrero de 2019, cuando recibimos la autorización para iniciar el trabajo de la obra del Señor en la ciudad de Curicó, bajo la cobertura espiritual de nuestra misión, Iglesia Pentecostal Apostólica (IPA), con sede central en Santiago de Chile, dirigida por nuestro obispo David Anabalón Valenzuela.</p>
+        <p>Confiando en Dios y con el anhelo de servirle, comenzamos esta labor desde nuestro propio hogar, realizando los primeros cultos junto a nuestra familia. Fueron tiempos de sencillez, fe y dependencia del Señor, en los que cada reunión representaba una oportunidad para adorar a Dios y afirmar el propósito que Él había puesto en nuestro corazón.</p>
+        <p>En julio de 2019 llegó la primera familia a participar de nuestros cultos. Este acontecimiento marcó un momento significativo en los comienzos de la obra, pues aquello que había comenzado como reuniones familiares comenzaba a extenderse a otros hogares. El 4 de enero de 2020 dimos un nuevo paso de fe al realizar nuestro primer culto en una sede arrendada especialmente para este propósito. Así comenzó una nueva etapa en el desarrollo de la congregación, con el compromiso de continuar trabajando en la evangelización y la formación espiritual de las personas.</p>
+        <p>Desde nuestros comienzos, hemos procurado mantenernos fieles a las Sagradas Escrituras, entendiendo que el propósito de la iglesia no es simplemente reunir personas, sino conducirlas a los pies de Cristo, formar discípulos comprometidos con Él y preparar hombres y mujeres para toda buena obra. Nuestra convicción es que la iglesia debe ser un lugar donde las personas encuentren a Cristo, las familias sean alcanzadas por el evangelio y los creyentes sean formados para vivir una vida de entrega, obediencia y servicio al Señor.</p>
+        <p>Hoy continuamos avanzando con la misma convicción que dio origen a esta obra: permanecer fieles a Cristo y su Palabra, formando discípulos que estén dispuestos a negarse a sí mismos, tomar su cruz y seguir al Señor. Creemos que la verdadera trascendencia de una iglesia no se mide solamente por cuántas personas se reúnen, sino por cuántas vidas son transformadas y cuántos discípulos llegan a vivir plenamente comprometidos con Jesucristo.</p>
+    </div>
+</section>
+
+<section class="church-content-section history-band" id="trayectoria">
+    <div class="church-content-inner">
+        <span class="eyebrow">Desde 2019</span>
+        <h2>Nuestra trayectoria</h2>
+        <div class="timeline">
+            {% for milestone in milestones %}
+                <div class="timeline-item"><strong>{{ milestone.year }}</strong><h3>{{ milestone.title }}</h3><p>{{ milestone.description }}</p></div>
+            {% empty %}
+                <p class="timeline-empty">{{ site.timeline_empty_text }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="church-content-section vision-pillars-section" id="pilares">
+    <div class="church-content-inner">
+        <span class="eyebrow">Nuestra visión en acción</span>
+        <h2>Pilares que sostienen la visión</h2>
+        <div class="vision-pillars-list">
+            <article><h3>Una iglesia fundamentada en la Palabra</h3><p>Guiada por la autoridad de las Sagradas Escrituras, y no por modas, emociones o tendencias.</p><small>2 Timoteo 3:16–17</small></article>
+            <article><h3>Una iglesia llena del Espíritu Santo</h3><p>Que busque la presencia de Dios, manifieste el fruto del Espíritu y sirva bajo su dirección y poder.</p><small>Hechos 1:8 · Gálatas 5:22–23</small></article>
+            <article><h3>Una iglesia que forma discípulos</h3><p>Personas que no solamente conozcan de Cristo, sino que aprendan a obedecerle, seguirle y vivir para Él.</p><small>Mateo 28:19–20 · Lucas 9:23–24</small></article>
+            <article><h3>Una iglesia que restaura familias</h3><p>Que lleve el mensaje de reconciliación y restauración a los hogares.</p><small>2 Corintios 5:18–20</small></article>
+            <article><h3>Una iglesia con propósito misionero</h3><p>Que prepare obreros, evangelice y lleve el evangelio donde Dios abra puertas.</p><small>Efesios 4:11–13 · Mateo 24:14</small></article>
+        </div>
+    </div>
+</section>
+
+<section class="church-content-section scripture-section" id="texto-biblico">
+    <div class="church-content-inner">
+        <span class="eyebrow">Texto bíblico central · RVR1960</span>
+        <h2>Seguir a Jesús cada día</h2>
+        <blockquote>«Si alguno quiere venir en pos de mí, niéguese a sí mismo, tome su cruz cada día, y sígame. Porque todo el que quiera salvar su vida, la perderá; y todo el que pierda su vida por causa de mí, éste la salvará».</blockquote>
+        <p class="scripture-reference">Lucas 9:23–24</p>
+        <p>Este pasaje expresa una convicción central de la visión: no buscamos solamente personas que asistan a los cultos, sino discípulos que reconozcan el señorío de Cristo y estén dispuestos a entregar su vida a Él.</p>
+    </div>
+</section>
+
+<section class="church-content-section disciple-section" id="discipulos">
+    <div class="church-content-inner">
+        <span class="eyebrow">Formación cristiana</span>
+        <h2>El discípulo que queremos formar</h2>
+        <p>Como orientación inicial, anhelamos formar personas que:</p>
+        <ul class="disciple-profile-list">
+            <li>Cultiven una vida de oración y comunión con Dios.</li>
+            <li>Conozcan, amen y obedezcan las Sagradas Escrituras.</li>
+            <li>Vivan en santidad y procuren reflejar el carácter de Cristo.</li>
+            <li>Se nieguen a sí mismas, tomen su cruz y sigan a Jesús.</li>
+            <li>Amen a las personas y tengan pasión por compartir el evangelio.</li>
+            <li>Sirvan con humildad, sin buscar reconocimiento.</li>
+            <li>Estén dispuestas a hacer la voluntad de Dios y a prepararse para toda buena obra.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="church-content-section mission-values-section">
+    <div class="church-content-inner mission-values-grid">
+        <article><span class="eyebrow">{{ site.about_mission_title }}</span><p>{{ site.about_mission_text }}</p></article>
+        <article><span class="eyebrow">{{ site.about_values_title }}</span><ul>{% for valor in valores %}<li>{{ valor }}</li>{% endfor %}</ul></article>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}IPA Kids · IPA Curicó{% endblock %}
+{% block content %}
+<section class="section kids-page">
+    <div class="section-inner">
+        <a class="kids-back-link" href="{% url 'web:home' %}">← Volver al inicio</a>
+        <div class="kids-page-panel">
+            <div class="kids-page-copy">
+                <span class="eyebrow">{{ site.kids_eyebrow }}</span>
+                <h1>{{ site.kids_title }}</h1>
+                <p>{{ site.kids_description }}</p>
+                <p class="kids-page-welcome">Un espacio para aprender de Jesús, hacer amistades y crecer en comunidad.</p>
+                <div class="kids-page-actions">
+                    <a class="button" href="{% url 'web:home' %}#agenda">Ver la agenda <span aria-hidden="true">→</span></a>
+                    <a class="kids-prayer-link" href="{% url 'web:prayer_request' %}">Enviar una solicitud de oración</a>
+                </div>
+            </div>
+            <figure class="kids-page-image">
+                {% if site.kids_image %}
+                    <img src="{{ site.kids_image.url }}" alt="Actividades de IPA Kids" fetchpriority="high">
+                {% else %}
+                    <img src="{% static 'web/images/kids-actividades.jpg' %}" alt="Actividades de escuela dominical de IPA Kids" fetchpriority="high">
+                {% endif %}
+                <figcaption>IPA Kids · creciendo juntos</figcaption>
+            </figure>
+        </div>
+        <div class="kids-page-note"><span aria-hidden="true">✳</span><p>¿Quieres saber más? Ven a conocernos en <strong>Estado 131, Curicó</strong>. En la Agenda puedes revisar las próximas actividades de la iglesia.</p></div>
+    </div>
+</section>
+{% endblock %}

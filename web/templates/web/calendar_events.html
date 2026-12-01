@@ -1,0 +1,48 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}Calendario de eventos · IPA Curicó en la Roca{% endblock %}
+{% block content %}
+<section class="calendar-page">
+    <div class="calendar-page-heading">
+        <a class="text-link" href="{% url 'web:home' %}">← Volver al inicio</a>
+        <span class="eyebrow">IPA · EN LA ROCA</span>
+        <h1>Calendario de eventos</h1>
+        <p>Reuniones y actividades para compartir como iglesia.</p>
+    </div>
+    <section class="section calendar-events-section" id="agenda">
+        <div class="section-inner">
+            <div class="agenda-layout">
+                <section class="calendar-panel" aria-label="Calendario de eventos">
+                    <div class="calendar-toolbar">
+                        <button class="calendar-month-button" id="calendar-prev" type="button" aria-label="Mes anterior">‹</button>
+                        <h2 id="calendar-month" aria-live="polite"></h2>
+                        <button class="calendar-month-button" id="calendar-next" type="button" aria-label="Mes siguiente">›</button>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                    <div class="calendar-grid" id="calendar-grid" role="group" aria-labelledby="calendar-month"></div>
+                    <p class="calendar-legend"><span aria-hidden="true"></span> Día con actividad</p>
+                </section>
+                <section class="agenda-list-panel" aria-labelledby="agenda-list-title">
+                    <div class="agenda-list-heading">
+                        <span class="eyebrow">IPA · EN LA ROCA</span>
+                        <h2 id="agenda-list-title">Próximas actividades</h2>
+                        <button id="agenda-show-upcoming" class="agenda-reset" type="button" hidden>Ver próximas actividades</button>
+                    </div>
+                    <div class="agenda-event-list" id="agenda-event-list">
+                        {% for event in events %}
+                        <article class="agenda-event-item" data-agenda-date="{{ event.date|date:'Y-m-d' }}" data-agenda-title="{{ event.title }}">
+                            <button class="agenda-event-select" type="button" aria-label="Ver {{ event.title }} el {{ event.date|date:'j \\d\\e F' }}">
+                                <time class="agenda-event-date" datetime="{{ event.date|date:'Y-m-d' }}"><span>{{ event.date|date:"j" }}</span><small>{{ event.date|date:"F" }}</small></time>
+                                <span class="agenda-event-copy"><strong>{{ event.title }}</strong>{% if event.location %}<small>{{ event.location }}</small>{% endif %}{% if event.description %}<span>{{ event.description }}</span>{% endif %}</span>
+                            </button>
+                            {% if event.link %}<a class="agenda-event-link" href="{{ event.link }}" target="_blank" rel="noopener noreferrer">Más información ↗</a>{% endif %}
+                        </article>
+                        {% empty %}<p class="agenda-empty" id="agenda-empty">Pronto publicaremos las próximas actividades.</p>{% endfor %}
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'web/agenda.js' %}?v=20261130-calendar-events" defer></script>{% endblock %}
